@@ -1,0 +1,7 @@
+// ramani: pkg/src/djangx/contrib/sass/resources/vendor/bootstrap/scss/helpers/_focus-ring.scss
+@layer helpers {
+  .focus-ring:focus-visible {
+    // outline: var(--focus-ring);
+    outline: var(--focus-ring-width) solid var(--theme-focus-ring, var(--focus-ring-color));
+  }
+}

@@ -13,7 +13,7 @@ name: OIDC Trusted Publishing to PyPI or TestPyPI
 #    explicit = true
 
 # Release process
-# 1. Bump version: `uv version --bump patch|minor|major`, then commit and push.
+# 1. Bump the package version: `uv version --bump patch|minor|major --package djangx`, then commit and push.
 # 2. Run this workflow from the Actions UI (main branch only).
 #    - Rejects `.dev` versions.
 #    - After a successful publish, creates the git tag if missing.
@@ -53,6 +53,7 @@ jobs:
       - name: Resolve version and tag
         id: version
         shell: bash
+        working-directory: pkg
         run: |
           VERSION="$(uv version --short)"
 
@@ -72,11 +73,12 @@ jobs:
 
       - name: Build and publish to PyPI or TestPyPI
         shell: bash
+        working-directory: pkg
         env:
           INDEX: ${{ inputs.index }}
         run: |
           echo "Building distributions"
-          uv build
+          uv build --out-dir dist
 
           echo "Publishing to $INDEX"
 
@@ -111,7 +113,7 @@ jobs:
           if gh release view "$TAG" >/dev/null 2>&1; then
             echo "Release '$TAG' already exists. Skipping."
           else
-            gh release create "$TAG" dist/* \
+            gh release create "$TAG" pkg/dist/* \
               --title "Release $VERSION" \
               --generate-notes
           fi

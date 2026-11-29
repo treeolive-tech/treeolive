@@ -1,0 +1,10 @@
+// ramani: pkg/src/djangx/contrib/sass/resources/vendor/bootstrap/scss/mixins/_tokens.scss
+// Mixin to output tokens as CSS custom properties
+
+// scss-docs-start mixin-tokens
+@mixin tokens($map) {
+  @each $prop, $value in $map {
+    #{$prop}: #{$value};
+  }
+}
+// scss-docs-end mixin-tokens

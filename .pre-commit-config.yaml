@@ -31,8 +31,8 @@ repos:
         require_serial: true
 
       - id: djlint-format
-        name: djlint . --reformat
-        entry: djlint . --reformat
+        name: uv run djlint . --reformat
+        entry: uv run djlint . --reformat
         language: unsupported
         types: [html]
         pass_filenames: false
@@ -47,8 +47,8 @@ repos:
         pass_filenames: false
 
       - id: djlint-lint
-        name: djlint . --lint
-        entry: djlint . --lint
+        name: uv run djlint . --lint
+        entry: uv run djlint . --lint
         language: unsupported
         types: [html]
         pass_filenames: false
