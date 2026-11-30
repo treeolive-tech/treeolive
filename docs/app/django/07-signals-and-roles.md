@@ -117,7 +117,7 @@ The row isn't written yet, so you can read the **previous** value from the DB:
 ```python
 @receiver(pre_save, sender=Article)
 def track_status_change(sender, instance, **kwargs) -> None:
-    if not instance.pk:
+    if instance._state.adding:
         return                                       # creation, nothing to compare
     previous = Article.objects.filter(pk=instance.pk).first()
     if previous and not previous.is_published and instance.is_published:

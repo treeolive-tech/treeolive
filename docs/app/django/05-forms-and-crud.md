@@ -301,7 +301,7 @@ class AppointmentForm(forms.ModelForm):
         instance = kwargs.get("instance")
         super().__init__(*args, **kwargs)
 
-        if instance and instance.pk:
+        if instance and not instance._state.adding:
             # Update: lock the slot. disabled=True also ignores tampered POST values.
             self.fields["slot"].disabled = True
         else:
