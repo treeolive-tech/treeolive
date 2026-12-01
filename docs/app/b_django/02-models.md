@@ -1,4 +1,4 @@
-<!-- ramani: docs/app/django/02-models.md -->
+<!-- ramani: docs/app/b_django/02-models.md -->
 🏠 [Home](README.md) · ◀ [Getting Started](01-getting-started.md) · [Migrations and QuerySets](03-migrations-and-querysets.md) ▶
 
 # 🧱 Django: Models

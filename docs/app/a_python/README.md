@@ -1,5 +1,5 @@
-<!-- ramani: docs/app/python/README.md -->
-⬅️ [Back to Learning Home](../README.md)
+<!-- ramani: docs/app/a_python/README.md -->
+⬅️ [Back to Learning Home](../../README.md)
 
 <div align="center">
 

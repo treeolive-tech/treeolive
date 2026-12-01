@@ -1,4 +1,4 @@
-<!-- ramani: docs/app/django/05-forms-and-crud.md -->
+<!-- ramani: docs/app/b_django/05-forms-and-crud.md -->
 🏠 [Home](README.md) · ◀ [URLs, Views and Templates](04-urls-views-and-templates.md) · [Admin and Authentication](06-admin-and-authentication.md) ▶
 
 # 📝 Django: Forms, CRUD and Pagination

@@ -1,4 +1,4 @@
-<!-- ramani: docs/app/python/06-classes-and-modules.md -->
+<!-- ramani: docs/app/a_python/06-classes-and-modules.md -->
 🏠 [Home](README.md) · ◀ [Functions](05-functions.md) · [Files, Paths and Data](07-files-paths-and-data.md) ▶
 
 # 🏗️ Python: Classes and Modules

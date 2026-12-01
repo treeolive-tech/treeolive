@@ -1,4 +1,4 @@
-<!-- ramani: docs/app/django/04-urls-views-and-templates.md -->
+<!-- ramani: docs/app/b_django/04-urls-views-and-templates.md -->
 🏠 [Home](README.md) · ◀ [Migrations and QuerySets](03-migrations-and-querysets.md) · [Forms and CRUD](05-forms-and-crud.md) ▶
 
 # 🧭 Django: URLs, Views and Templates

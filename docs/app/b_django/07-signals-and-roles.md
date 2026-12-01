@@ -1,4 +1,4 @@
-<!-- ramani: docs/app/django/07-signals-and-roles.md -->
+<!-- ramani: docs/app/b_django/07-signals-and-roles.md -->
 🏠 [Home](README.md) · ◀ [Admin and Authentication](06-admin-and-authentication.md) · [Caching, Email and Tasks](08-caching-email-and-tasks.md) ▶
 
 # 📡 Django: Signals and Role-Based Users

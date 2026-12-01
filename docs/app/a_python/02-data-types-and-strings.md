@@ -1,4 +1,4 @@
-<!-- ramani: docs/app/python/02-data-types-and-strings.md -->
+<!-- ramani: docs/app/a_python/02-data-types-and-strings.md -->
 🏠 [Home](README.md) · ◀ [Getting Started](01-getting-started.md) · [Control Flow and Errors](03-control-flow-and-errors.md) ▶
 
 # 🔤 Python: Data Types and Strings

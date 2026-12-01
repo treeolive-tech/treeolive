@@ -1,4 +1,4 @@
-<!-- ramani: docs/app/python/01-getting-started.md -->
+<!-- ramani: docs/app/a_python/01-getting-started.md -->
 🏠 [Home](README.md) · [Data Types and Strings](02-data-types-and-strings.md) ▶
 
 # 🚀 Python: Getting Started

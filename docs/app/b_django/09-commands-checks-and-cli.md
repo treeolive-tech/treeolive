@@ -1,4 +1,4 @@
-<!-- ramani: docs/app/django/09-commands-checks-and-cli.md -->
+<!-- ramani: docs/app/b_django/09-commands-checks-and-cli.md -->
 🏠 [Home](README.md) · ◀ [Caching, Email and Tasks](08-caching-email-and-tasks.md) · [Datastar](10-datastar.md) ▶
 
 # 🖥️ Django: Commands, System Checks and Standalone CLI

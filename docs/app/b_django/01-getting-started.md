@@ -1,4 +1,4 @@
-<!-- ramani: docs/app/django/01-getting-started.md -->
+<!-- ramani: docs/app/b_django/01-getting-started.md -->
 🏠 [Home](README.md) · [Models](02-models.md) ▶
 
 # 🚀 Django: Getting Started
