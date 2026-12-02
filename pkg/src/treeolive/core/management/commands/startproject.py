@@ -1,6 +1,7 @@
 # ramani: pkg/src/treeolive/core/management/commands/startproject.py
-"""``olive startproject``: create a Treeolive project layout."""
+"""``treeolive startproject``: create a Treeolive project layout."""
 
+from importlib.metadata import version
 from pathlib import Path
 from typing import Any
 
@@ -8,10 +9,10 @@ from django.core.management import call_command
 from django.core.management.commands.startproject import Command as StartProjectCommand
 from django.test import override_settings
 
+from .... import PKG_NAME, PKG_VERBOSE_NAME
 from ...apps import CoreConfig
-from ...utils.commands import NonSystemCheckedCommand, Verbosity
-from ...utils.console import Style
-from ...utils.version import Version
+from ..base import NonSystemCheckedCommand, Verbosity
+from ..console import Style
 
 
 class Command(StartProjectCommand, NonSystemCheckedCommand):
@@ -35,16 +36,17 @@ class Command(StartProjectCommand, NonSystemCheckedCommand):
                 CoreConfig.resources / "templates" / "startproject"
             )
         options["extensions"] = [*options["extensions"], "md", "toml", "yaml"]
-        options["treeolive_version"] = Version.get("treeolive").output
+        options["pkg_version"] = version(PKG_NAME)
+        options["pkg_name"] = PKG_NAME
+        options["pkg_verbose_name"] = PKG_VERBOSE_NAME
         super().handle(**options)
         with override_settings(APP_DIR=target / "app"):
-            call_command("startapp", "main", verbosity=Verbosity.QUIET)
-        self.write_output(
+            call_command("startapp", "home", verbosity=Verbosity.QUIET)
+        self.log(
             [
                 ("✓ Created project ", Style.SUCCESS),
                 (options["name"], Style.HIGHLIGHT),
                 (" in ", Style.SUCCESS),
                 (str(target), Style.HIGHLIGHT),
-            ],
-            verbosity=Verbosity(options["verbosity"]),
+            ]
         )

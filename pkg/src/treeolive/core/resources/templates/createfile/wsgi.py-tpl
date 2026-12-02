@@ -1,7 +1,8 @@
 from os import environ
 
 from django.core.wsgi import get_wsgi_application
-from treeolive.core.utils.conf import settings_module
+from {{ pkg_name }}.conf import load_project_env, settings_module
 
+load_project_env()
 environ.setdefault("DJANGO_SETTINGS_MODULE", settings_module())
 application = get_wsgi_application()

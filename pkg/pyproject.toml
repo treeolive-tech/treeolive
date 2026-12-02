@@ -1,10 +1,7 @@
 # ramani: pkg/pyproject.toml
 [build-system]
-requires = ["uv_build>=0.13.10,<0.14.0"]
+requires = ["uv_build>=0.13.13,<0.14.0"]
 build-backend = "uv_build"
-
-[project.urls]
-Repository = "https://github.com/treeolive-tech/treeolive.git"
 
 [project]
 name = "treeolive"
@@ -18,12 +15,12 @@ maintainers = [{ name = "Kevin Wakhisi", email = "kevin@treeolive.tech" }]
 requires-python = ">=3.14"
 keywords = [
     "treeolive",
+    "framework",
     "django",
     "bootstrap",
-    "framework",
     "sass",
-    "cli",
     "uv",
+    "cli",
 ]
 classifiers = [
     "Development Status :: 3 - Alpha",
@@ -39,7 +36,7 @@ classifiers = [
     "Topic :: Software Development :: Libraries :: Python Modules",
 ]
 dependencies = [
-    "django>=6.1.3",
+    "django>=6.1.4",
     "django-browser-reload>=1.21.0",
     "django-http-compression[brotli]>=1.5.0",
     "pillow>=13.0.0",
@@ -48,11 +45,13 @@ dependencies = [
 
 [project.scripts]
 treeolive = "treeolive.core.management.cli:main"
-olive = "treeolive.core.management.cli:main"
 
 [project.optional-dependencies]
 postgres = ["psycopg[binary,pool]>=3.3.9"]
-vercel = ["vercel>=0.13.3"]
+vercel = ["vercel>=0.13.4"]
+
+[project.urls]
+# Repository = "https://github.com/treeolive-tech/treeolive.git"
 
 [[tool.uv.index]]
 name = "testpypi"

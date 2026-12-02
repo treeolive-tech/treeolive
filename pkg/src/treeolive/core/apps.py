@@ -13,9 +13,8 @@ class CoreConfig(AppConfig):
     name: str = f"{PKG_NAME}.{base.name}"
 
     def ready(self) -> None:
+        from ..conf import TreeoliveDir, in_project
         from . import checks  # noqa: F401
-        from .utils.conf import in_project
-        from .utils.treeolive_dir import TreeoliveDir
 
         if not in_project(loaded=True):
             return

@@ -6,7 +6,7 @@ from django.contrib.staticfiles.management.commands.runserver import (
 )
 from django.core.management import call_command
 
-from .....core.utils.commands import Verbosity
+from .....core.management.base import Verbosity
 
 
 class Command(RunserverCommand):

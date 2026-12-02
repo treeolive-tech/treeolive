@@ -14,9 +14,8 @@ from typing import Any, ClassVar, Literal, final
 from django.core.management import call_command
 from django.core.management.base import CommandError
 
-from ...core.utils.conf import Conf, project_app_configs
-from ...core.utils.console import Style, cprint
-from ...core.utils.treeolive_dir import TreeoliveDir
+from ...conf import Settings, TreeoliveDir, project_app_configs
+from ...core.management.console import Style, cprint
 from .apps import SassConfig
 
 __all__: list[str] = [
@@ -444,7 +443,9 @@ class SassWatcher:
         from django.conf import settings
         from django.utils.autoreload import file_changed
 
-        if not Conf.debug_app_enabled("django_browser_reload", debug=settings.DEBUG):
+        if not Settings.debug_app_enabled(
+            "django_browser_reload", debug=settings.DEBUG
+        ):
             return
         if not apps.is_installed("django_browser_reload"):
             return
