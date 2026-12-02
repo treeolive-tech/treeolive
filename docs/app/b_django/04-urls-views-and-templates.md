@@ -1,4 +1,4 @@
-<!-- ramani: docs/app/django/04-urls-views-and-templates.md -->
+<!-- ramani: docs/app/b_django/04-urls-views-and-templates.md -->
 🏠 [Home](README.md) · ◀ [Migrations and QuerySets](03-migrations-and-querysets.md) · [Forms and CRUD](05-forms-and-crud.md) ▶
 
 # 🧭 Django: URLs, Views and Templates
@@ -308,6 +308,8 @@ class ClotheListAPIView(View):
     def get(self, request: HttpRequest) -> JsonResponse:
         clothes = list(Clothe.objects.values("id", "type", "description"))
         return JsonResponse({"clothes": clothes})
+        # then in wherever you'll fetch the json, you can use a for loop
+        # to access individual clothe objects.
 
 
 # A list at the top level needs safe=False

@@ -1,4 +1,4 @@
-<!-- ramani: docs/app/django/07-signals-and-roles.md -->
+<!-- ramani: docs/app/b_django/07-signals-and-roles.md -->
 🏠 [Home](README.md) · ◀ [Admin and Authentication](06-admin-and-authentication.md) · [Caching, Email and Tasks](08-caching-email-and-tasks.md) ▶
 
 # 📡 Django: Signals and Role-Based Users
@@ -117,7 +117,7 @@ The row isn't written yet, so you can read the **previous** value from the DB:
 ```python
 @receiver(pre_save, sender=Article)
 def track_status_change(sender, instance, **kwargs) -> None:
-    if not instance.pk:
+    if instance._state.adding:
         return                                       # creation, nothing to compare
     previous = Article.objects.filter(pk=instance.pk).first()
     if previous and not previous.is_published and instance.is_published:

@@ -162,7 +162,6 @@ STATICFILES_DIRS = Conf.staticfiles_dirs([], base_dir=BASE_DIR)
 | `HOME_URL`           | `""`             | Where the home app is mounted                             |
 | `ADMIN_URL`          | `"admin"`        | Where the admin lives                                     |
 | `RELOAD_URL`         | `"__reload__"`   | Browser reload endpoint (debug only)                      |
-| `REST_AUTH_URL`      | `"__api-auth__"` | REST framework's login and logout views                   |
 | `BOOTSTRAP_INCLUDES` | see Sass section | Which Bootstrap parts to compile, or `None` to switch off |
 | `SASS_DART_OPTIONS`  | compressed + map | Passed to the Dart Sass command line                      |
 | `SASS_EXECUTABLE`    | `None`           | Use a specific Sass binary                                |

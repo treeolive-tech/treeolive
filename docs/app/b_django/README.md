@@ -1,4 +1,4 @@
-<!-- ramani: docs/app/django/README.md -->
+<!-- ramani: docs/app/b_django/README.md -->
 ⬅️ [Back to Learning Home](../../README.md)
 
 <div align="center">

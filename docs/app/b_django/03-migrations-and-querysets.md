@@ -1,4 +1,4 @@
-<!-- ramani: docs/app/django/03-migrations-and-querysets.md -->
+<!-- ramani: docs/app/b_django/03-migrations-and-querysets.md -->
 🏠 [Home](README.md) · ◀ [Models](02-models.md) · [URLs, Views and Templates](04-urls-views-and-templates.md) ▶
 
 # 🔧 Django: Migrations and QuerySets

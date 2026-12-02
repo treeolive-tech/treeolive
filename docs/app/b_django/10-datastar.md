@@ -1,4 +1,4 @@
-<!-- ramani: docs/app/django/10-datastar.md -->
+<!-- ramani: docs/app/b_django/10-datastar.md -->
 🏠 [Home](README.md) · ◀ [Commands, Checks and CLI](09-commands-checks-and-cli.md)
 
 # ⚡ Django: Datastar

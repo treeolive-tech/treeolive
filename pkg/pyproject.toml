@@ -44,7 +44,6 @@ dependencies = [
     "django>=6.1.3",
     "django-browser-reload>=1.21.0",
     "django-http-compression[brotli]>=1.5.0",
-    "djangorestframework>=3.18.3",
     "pillow>=13.0.0",
     "python-dotenv>=1.2.4",
 ]

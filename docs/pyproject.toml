@@ -4,7 +4,7 @@ name = "docs"
 version = "0.1.0"
 readme = "README.md"
 requires-python = ">=3.14"
-dependencies = ["djangx>=0.1.0a5"]
+dependencies = ["djangx[postgres,vercel]>=0.1.0a5"]
 
 [tool.uv.sources]
 djangx = { workspace = true }

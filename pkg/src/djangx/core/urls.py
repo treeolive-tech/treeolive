@@ -12,6 +12,8 @@ from .utils.string import normalize_url_path
 
 _used_home_url: bool = False
 
+# ----------------------------------------------------------
+
 
 def _url_prefix(setting_name: str, default: str = "") -> str:
     """Return the `setting_name` URL prefix (or `default`) with a trailing slash, or `""` if empty.
@@ -100,12 +102,4 @@ if apps.is_installed("django.contrib.admin"):
 
 # ----------------------------------------------------------
 
-urlpatterns.extend(
-    [
-        path(
-            _url_prefix("REST_AUTH_URL", "__api-auth__"),
-            include("rest_framework.urls"),
-        ),
-        *_app_urls(),
-    ]
-)
+urlpatterns.extend(_app_urls())

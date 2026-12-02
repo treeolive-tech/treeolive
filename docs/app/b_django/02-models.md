@@ -1,4 +1,4 @@
-<!-- ramani: docs/app/django/02-models.md -->
+<!-- ramani: docs/app/b_django/02-models.md -->
 🏠 [Home](README.md) · ◀ [Getting Started](01-getting-started.md) · [Migrations and QuerySets](03-migrations-and-querysets.md) ▶
 
 # 🧱 Django: Models
@@ -219,47 +219,62 @@ created_at = models.DateTimeField(auto_now_add=True, verbose_name="Date created"
 For a fixed set of values, use a `TextChoices` class instead of scattering raw strings.
 
 ```python
-class ClotheType(models.TextChoices):
-    INNER_FOOTWEAR = "inner_footwear", "Socks"
-    UPPER_FOOTWEAR = "upper_footwear", "Shoes"
-    UPPER_BOTTOMWEAR = "upper_bottomwear", "Trousers, Shorts"
-    UPPER_TOPWEAR = "upper_topwear", "Shirts"
+class Grade(models.TextChoices):
+    PP1 = "pp1", "PP1"
+    PP2 = "pp2", "PP2"
+    GRADE_1 = "grade_1", "Grade 1"
+    GRADE_2 = "grade_2", "Grade 2"
+    GRADE_3 = "grade_3", "Grade 3"
+    GRADE_4 = "grade_4", "Grade 4"
+    GRADE_5 = "grade_5", "Grade 5"
+    GRADE_6 = "grade_6", "Grade 6"
+    GRADE_7 = "grade_7", "Grade 7"
+    GRADE_8 = "grade_8", "Grade 8"
+    GRADE_9 = "grade_9", "Grade 9"
+    GRADE_10 = "grade_10", "Grade 10"
+    GRADE_11 = "grade_11", "Grade 11"
+    GRADE_12 = "grade_12", "Grade 12"
 
     @property
     def description(self) -> str:
-        return {
-            ClotheType.INNER_FOOTWEAR: "Base layer for the feet.",
-            ClotheType.UPPER_FOOTWEAR: "Outer footwear worn on the feet.",
-            ClotheType.UPPER_BOTTOMWEAR: "Outer clothing worn on the lower body.",
-            ClotheType.UPPER_TOPWEAR: "Primary outer garments for the upper body.",
-        }[self]
+        match self:
+            case Grade.PP1 | Grade.PP2:
+                return "Pre-primary education."
+            case grade if int(grade.value.removeprefix("grade_")) <= 3:
+                return "Lower primary."
+            case grade if int(grade.value.removeprefix("grade_")) <= 6:
+                return "Upper primary."
+            case grade if int(grade.value.removeprefix("grade_")) <= 9:
+                return "Junior school."
+            case _:
+                return "Senior school."
+
+    @classmethod
+    def max_grade(cls) -> int:
+        return max(
+            int(grade.value.removeprefix("grade_"))
+            for grade in cls
+            if grade.value.startswith("grade_")
+        )
 
 
-class Clothe(models.Model):
-    type = models.CharField(max_length=32, choices=ClotheType.choices)
+class Learner(models.Model):
+    grade = models.CharField(max_length=8, choices=Grade.choices)
 ```
 
 ```python
-ClotheType.choices          # [('inner_footwear', 'Socks'), ...]
-ClotheType.values           # ['inner_footwear', ...]
-ClotheType.labels           # ['Socks', ...]
+Grade.choices               # [('pp1', 'PP1'), ('pp2', 'PP2'), ...]
+Grade.values                # ['pp1', 'pp2', 'grade_1', ...]
+Grade.labels                # ['PP1', 'PP2', 'Grade 1', ...]
 
-clothe.type                 # 'inner_footwear'  (stored value)
-clothe.get_type_display()   # 'Socks'           (human label)
-ClotheType.UPPER_FOOTWEAR.description
+learner.grade               # 'grade_7'  (stored value)
+learner.get_grade_display() # 'Grade 7' (human label)
+Grade.GRADE_7.description   # 'Junior school.'
+Grade.max_grade()           # 12
 ```
 
 > [!NOTE]
-> **`@property` vs `@classmethod` on choices.** Members like `ClotheType.UPPER_FOOTWEAR` are instances, so `@property` works on them. For a value computed on the _class_ (a count, a max), use `@classmethod`:
->
-> ```python
-> class Level(models.TextChoices):
->     GRADE_1 = "grade_1", "Grade One"
->
->     @classmethod
->     def max(cls) -> int:
->         return len(cls.choices) - 1
-> ```
+> `@property` computes a value for a choice member, while `@classmethod` computes a value for the choices class.
 
 [↑ Back to Contents](#contents)
 
@@ -414,9 +429,22 @@ country.id    # AttributeError
 
 **Other details**
 
-- **URL kwarg `pk`.** `path("<int:pk>/", …)` is a naming convention. Generic views look for a `pk` (or `slug`) URL kwarg by default.
 - **`pk` is `None` before the first save** for auto-increment keys. A `UUIDField` default is assigned at instantiation, so `pk` is _not_ `None` before saving. To test "is this a new object?" use `obj._state.adding`, not `if obj.pk`.
 - **FK attribute.** `clothe.category_id` is the raw key stored in the row (no query). `clothe.category.pk` loads the `Category` first if it is not cached.
+
+**Is this a new object?** Ask `_state.adding`. It is `True` until the instance is saved or loaded from the database, whatever kind of key the model uses:
+
+```python
+article = Article(title="Hello")
+article._state.adding       # True: not saved yet
+
+article.save()
+article._state.adding       # False
+
+Article.objects.get(pk=article.pk)._state.adding    # False: loaded from the DB
+```
+
+With the UUID key from [§2.a](#2a-uuidfield), `obj.pk` is already set on a brand-new instance, so `if obj.pk` wrongly says "existing"; `_state.adding` stays correct.
 
 [↑ Back to Contents](#contents)
 
@@ -447,13 +475,13 @@ class Article(models.Model):
         permissions = (("can_publish", "Can publish articles"),)   # see Chapter 06
 ```
 
-| Option             | Notes                                                      |
-| ------------------ | ---------------------------------------------------------- |
-| `ordering`         | Default sort. `-` = descending. Unset = undefined order    |
-| `db_table`         | Default is `{app_label}_{model_name}`, e.g. `blog_article` |
-| `abstract` / `proxy` | Inheritance styles, see §7.b to §7.d |
-| `constraints`      | Rules the **database** enforces                            |
-| `UniqueConstraint` | Preferred over the older `unique_together`                 |
+| Option               | Notes                                                                     |
+| -------------------- | ------------------------------------------------------------------------- |
+| `ordering`           | Default sort. `-` = descending (newest first). Unset = undefined order    |
+| `db_table`           | Default is `{app_label}_{model_name}`, e.g. `blog_article`                |
+| `abstract` / `proxy` | Inheritance styles, see §7.b to §7.d                                      |
+| `constraints`        | Rules the **database** enforces                                           |
+| `UniqueConstraint`   | Preferred over the older `unique_together`                                |
 
 > [!NOTE]
 > `models.Q(price__gte=0)` is a reusable database condition (`WHERE price >= 0`). The full `Q` toolkit (OR, NOT) is in [Chapter 03 §7](03-migrations-and-querysets.md#7-q-objects-or-and-not).
@@ -568,7 +596,8 @@ class Article(models.Model):
 `get_absolute_url()` adds "View on site" in the admin and is the default redirect target of `CreateView`/`UpdateView`.
 
 > [!TIP]
-> **Method or property?** Verbs (actions, side effects, arguments) → method. Nouns (computed from the object's own fields) → property.
+> **Method or property?** Descriptions (computed from the object's own fields) → property. Actions i.e **do**s and **get**s , side effects, arguments → method.
+> `publish` is a **do** action hence a method.
 
 ### 8.c `save()`
 
@@ -583,7 +612,7 @@ class Article(models.Model):
     slug = models.SlugField(unique=True, blank=True)
 
     def save(self, *args, **kwargs) -> None:
-        if not self.slug:                  # only on first save
+        if not self.slug:                  # only when the slug is empty
             self.slug = slugify(self.title)
         super().save(*args, **kwargs)
 ```
@@ -633,7 +662,7 @@ class Post(models.Model):
 
     def clean(self) -> None:
         super().clean()
-        errors: dict[str, list[str]] = {}
+        errors: dict[str, list[str] | str] = {}
 
         if len(self.body) < 50:
             errors.setdefault("body", []).append("Body must be at least 50 characters.")
@@ -704,7 +733,7 @@ class Product(models.Model):
 
     class Meta:
         constraints = (
-            models.CheckConstraint(condition=models.Q(quantity__gt=0), name="product_quantity_positive"),
+            models.CheckConstraint(condition=models.Q(quantity__gte=1), name="product_quantity_positive"),
         )
 ```
 
@@ -741,22 +770,8 @@ def validate_even(value: int) -> None:
 
 class Article(models.Model):
     word_count = models.IntegerField(validators=[validate_even])
-```
 
-Validators see **one field's value only**. For cross-field rules use `clean()`.
 
-### 9.e Validating letter case
-
-Django has **no built-in validator for lowercase / uppercase / capitalised**. Two easy options:
-
-```python
-from django.core.exceptions import ValidationError
-from django.core.validators import RegexValidator
-
-# Option 1: regex (good for "allowed characters" rules)
-lowercase_only = RegexValidator(r"^[a-z0-9_]+$", "Use lowercase letters, digits and underscores.", code="not_lowercase")
-
-# Option 2: custom validators
 def validate_lowercase(value: str) -> None:
     if value != value.lower():
         raise ValidationError("Must be lowercase.", code="not_lowercase")
@@ -781,6 +796,8 @@ class Clothe(models.Model):
     sku = models.CharField(max_length=20, validators=[validate_uppercase])
     nickname = models.CharField(max_length=50, validators=[validate_lowercase])
 ```
+
+Validators see **one field's value only**. For cross-field rules use `clean()`.
 
 > [!TIP]
 > Comparing against `value.lower()` is more reliable than `value.islower()`, which returns `False` for strings with no letters (like `"123"`). If rejecting is too strict, **normalise instead**: `self.sku = self.sku.upper()` in `save()`, or `clean_sku()` in a form.

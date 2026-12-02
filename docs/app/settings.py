@@ -16,7 +16,6 @@ from pathlib import Path
 from urllib.parse import parse_qsl, urlparse
 
 from django.utils.csp import CSP
-
 from djangx.core.utils.conf import Conf
 from djangx.types import BootstrapIncludesType
 
@@ -223,12 +222,3 @@ BOOTSTRAP_INCLUDES: BootstrapIncludesType = [
     "forms",
     "buttons",
 ]
-
-
-# Rest Framework
-# https://www.django-rest-framework.org/
-REST_FRAMEWORK = {
-    "DEFAULT_PERMISSION_CLASSES": [
-        "rest_framework.permissions.DjangoModelPermissionsOrAnonReadOnly"
-    ]
-}

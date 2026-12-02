@@ -1,4 +1,4 @@
-<!-- ramani: docs/app/django/05-forms-and-crud.md -->
+<!-- ramani: docs/app/b_django/05-forms-and-crud.md -->
 🏠 [Home](README.md) · ◀ [URLs, Views and Templates](04-urls-views-and-templates.md) · [Admin and Authentication](06-admin-and-authentication.md) ▶
 
 # 📝 Django: Forms, CRUD and Pagination
@@ -301,7 +301,7 @@ class AppointmentForm(forms.ModelForm):
         instance = kwargs.get("instance")
         super().__init__(*args, **kwargs)
 
-        if instance and instance.pk:
+        if instance and not instance._state.adding:
             # Update: lock the slot. disabled=True also ignores tampered POST values.
             self.fields["slot"].disabled = True
         else:

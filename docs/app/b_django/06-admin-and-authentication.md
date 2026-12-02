@@ -1,4 +1,4 @@
-<!-- ramani: docs/app/django/06-admin-and-authentication.md -->
+<!-- ramani: docs/app/b_django/06-admin-and-authentication.md -->
 🏠 [Home](README.md) · ◀ [Forms and CRUD](05-forms-and-crud.md) · [Signals and Roles](07-signals-and-roles.md) ▶
 
 # 🛠️ Django: Admin and Authentication
