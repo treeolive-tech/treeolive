@@ -1,9 +1,7 @@
 <!-- ramani: README.md -->
 <div align="center">
 
-# DjangX
-
-### Django, with the boilerplate already decided.
+# Treeolive
 
 **A home for the framework and the learning resources built around it.**
 
@@ -19,7 +17,7 @@
 <tr>
 <td width="50%" valign="top">
 
-### 🧰 DjangX framework
+### 🧰 Framework
 
 Build Django projects with app discovery, automatic URL wiring, Sass and Bootstrap, secure defaults, and deployment helpers.
 
@@ -32,7 +30,7 @@ Build Django projects with app discovery, automatic URL wiring, Sass and Bootstr
 
 ### 📚 Learn
 
-Start with the Django notes today; DjangX and broader web-development paths are planned as this grows into an interactive docs and learning site.
+Start with the Django notes today; Treeolive Framework and broader web-development paths are planned as this grows into an interactive docs and learning site.
 
 **Start here to browse the learning resources.**
 

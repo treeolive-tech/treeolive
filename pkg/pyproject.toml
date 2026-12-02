@@ -3,10 +3,13 @@
 requires = ["uv_build>=0.13.10,<0.14.0"]
 build-backend = "uv_build"
 
+[project.urls]
+Repository = "https://github.com/treeolive-tech/treeolive.git"
+
 [project]
-name = "djangx"
-version = "0.1.0a5"
-description = "Write the app, DjangX wires the rest: auto-discovered apps and URLs, built-in Sass and Bootstrap, CSP on by default and ready-made deploys."
+name = "treeolive"
+version = "0.1.0a1"
+description = "Django, minus the setup tax."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -14,18 +17,13 @@ authors = [{ name = "Kevin Wakhisi", email = "kevin@treeolive.tech" }]
 maintainers = [{ name = "Kevin Wakhisi", email = "kevin@treeolive.tech" }]
 requires-python = ">=3.14"
 keywords = [
-    "djangx",
+    "treeolive",
     "django",
-    "framework",
-    "web-framework",
     "bootstrap",
+    "framework",
     "sass",
-    "scss",
     "cli",
     "uv",
-    "scaffolding",
-    "pypi",
-    "treeolive",
 ]
 classifiers = [
     "Development Status :: 3 - Alpha",
@@ -48,16 +46,13 @@ dependencies = [
     "python-dotenv>=1.2.4",
 ]
 
+[project.scripts]
+treeolive = "treeolive.core.management.cli:main"
+olive = "treeolive.core.management.cli:main"
+
 [project.optional-dependencies]
 postgres = ["psycopg[binary,pool]>=3.3.9"]
 vercel = ["vercel>=0.13.3"]
-
-[project.scripts]
-djangx = "djangx.core.management.cli:main"
-djx = "djangx.core.management.cli:main"
-
-[project.urls]
-Repository = "https://github.com/treeolive-tech/djangx.git"
 
 [[tool.uv.index]]
 name = "testpypi"

@@ -1,0 +1,7 @@
+// ramani: pkg/src/treeolive/contrib/sass/resources/vendor/bootstrap/scss/bootstrap-reboot.scss
+@use "banner" with (
+  $file: "Reboot"
+);
+
+@forward "root";
+@forward "content/reboot";

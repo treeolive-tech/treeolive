@@ -4,7 +4,7 @@ name = "docs"
 version = "0.1.0"
 readme = "README.md"
 requires-python = ">=3.14"
-dependencies = ["djangx[postgres,vercel]>=0.1.0a5"]
+dependencies = ["treeolive[postgres,vercel]>=0.1.0a1"]
 
 [tool.uv.sources]
-djangx = { workspace = true }
+treeolive = { workspace = true }

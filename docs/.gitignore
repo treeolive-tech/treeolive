@@ -1,6 +1,6 @@
 # ramani: docs/.gitignore
 # Environment
-/.djangx/
+/.treeolive/
 /.env*
 
 # SQLite database

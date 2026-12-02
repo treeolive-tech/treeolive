@@ -1,0 +1,8 @@
+// ramani: pkg/src/treeolive/contrib/sass/resources/vendor/bootstrap/scss/mixins/_color-scheme.scss
+// scss-docs-start mixin-color-scheme
+@mixin color-scheme($name) {
+  @media (prefers-color-scheme: #{$name}) {
+    @content;
+  }
+}
+// scss-docs-end mixin-color-scheme
