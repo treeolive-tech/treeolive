@@ -1,0 +1,10 @@
+// ramani: pkg/src/treeolive/contrib/sass/resources/vendor/bootstrap/scss/helpers/_vr.scss
+@layer helpers {
+  .vr {
+    display: inline-block;
+    align-self: stretch;
+    width: var(--vr-border-width, var(--border-width));
+    min-height: 1em;
+    background-color: var(--border-color);
+  }
+}

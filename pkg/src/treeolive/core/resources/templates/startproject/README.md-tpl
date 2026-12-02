@@ -1,0 +1,23 @@
+<div align="center">
+
+# {{ project_name }}
+
+**A Django project, powered by [Treeolive Framework](https://github.com/treeolive-tech/treeolive).**
+
+</div>
+
+---
+
+## Get started
+
+```bash
+uv sync
+uv run olive migrate
+uv run olive runserver
+```
+
+Install [Dart Sass](https://sass-lang.com/install) first so the `sass` command is available on your `PATH`.
+
+## Make it yours
+
+Add apps under `app/`. Treeolive Framework discovers your apps, wires their URLs, and builds your Sass.

@@ -13,7 +13,7 @@ name: OIDC Trusted Publishing to PyPI or TestPyPI
 #    explicit = true
 
 # Release process
-# 1. Bump the package version: `uv version --bump patch|minor|major --package djangx`, then commit and push.
+# 1. Bump the package version: `uv version --bump patch|minor|major --package treeolive`, then commit and push.
 # 2. Run this workflow from the Actions UI (main branch only).
 #    - Rejects `.dev` versions.
 #    - After a successful publish, creates the git tag if missing.

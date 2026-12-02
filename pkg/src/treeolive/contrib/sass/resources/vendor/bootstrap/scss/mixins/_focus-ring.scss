@@ -1,0 +1,11 @@
+// ramani: pkg/src/treeolive/contrib/sass/resources/vendor/bootstrap/scss/mixins/_focus-ring.scss
+@mixin focus-ring($offset: false, $color: null) {
+  @if $color != null {
+    outline: var(--focus-ring-width) solid #{$color};
+  } @else {
+    outline: var(--focus-ring);
+  }
+  @if $offset {
+    outline-offset: var(--focus-ring-offset);
+  }
+}
