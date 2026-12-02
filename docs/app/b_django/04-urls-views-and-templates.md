@@ -308,6 +308,8 @@ class ClotheListAPIView(View):
     def get(self, request: HttpRequest) -> JsonResponse:
         clothes = list(Clothe.objects.values("id", "type", "description"))
         return JsonResponse({"clothes": clothes})
+        # then in wherever you'll fetch the json, you can use a for loop
+        # to access individual clothe objects.
 
 
 # A list at the top level needs safe=False
