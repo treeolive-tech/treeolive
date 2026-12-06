@@ -5,7 +5,7 @@ members = ["pkg", "docs"]
 [dependency-groups]
 dev = [
     "django-stubs>=6.1.2",
-    "djlint>=1.54.2",
+    "djlint>=1.54.3",
     "pre-commit>=4.7.0",
     "ramani>=0.1.1",
 ]
