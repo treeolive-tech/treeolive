@@ -16,7 +16,7 @@ uv run olive migrate
 uv run olive runserver
 ```
 
-Install [Dart Sass](https://sass-lang.com/install) first so the `sass` command is available on your `PATH`.
+This project includes Treeolive's optional Sass extra, so its bundled Dart Sass compiler is ready to use. To omit the extra, remove `[sass]` from the Treeolive dependency in `pyproject.toml` and set `SASS_EXECUTABLE` in `app/settings.py` to an executable path, or to `"auto"` to opt into searching `PATH`.
 
 ## Make it yours
 

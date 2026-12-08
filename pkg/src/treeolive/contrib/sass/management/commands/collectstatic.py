@@ -12,8 +12,8 @@ Examples::
     treeolive collectstatic --interactive  # ask before overwriting, like Django
     treeolive collectstatic --no-sass  # skip the Sass build
 
-Sass must already be installed (the `sass` command on `PATH`) or named in
-`SASS_EXECUTABLE`.
+Sass can come from the optional `sass` extra or `SASS_EXECUTABLE`. Set
+`SASS_EXECUTABLE` to an executable path, or to `"auto"` to search `PATH`.
 """
 
 from typing import Any

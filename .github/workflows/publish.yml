@@ -4,7 +4,8 @@ name: OIDC Trusted Publishing to PyPI or TestPyPI
 # Setup
 # 1. Create GitHub environments: 'pypi', 'testpypi'
 # 2. In PyPI/TestPyPI, add trusted publisher: GitHub, owner/repo, workflow: publish.yml, env: pypi/testpypi
-# 3. Add the TestPyPI index to `pyproject.toml` (required for `uv publish --index testpypi`):
+# 3. The TestPyPI index is configured in the workspace-root `pyproject.toml`
+#    (required for `uv publish --index testpypi`):
 #
 #    [[tool.uv.index]]
 #    name = "testpypi"

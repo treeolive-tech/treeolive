@@ -39,7 +39,7 @@ class Command(TreeoliveCommand):
         parser.add_argument(
             "--sass-executable",
             metavar="PATH",
-            help="Use this Sass executable instead of the `sass` command on PATH.",
+            help="Use this Sass executable or `auto` to search PATH.",
         )
 
     def handle(self, *args: Any, **options: Any) -> None:

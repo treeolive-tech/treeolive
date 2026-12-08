@@ -141,7 +141,10 @@ def sass_is_available(**kwargs: Any) -> list[CheckMessage]:
         return [
             Warning(
                 str(error),
-                hint="Install Dart Sass: https://sass-lang.com/install",
+                hint=(
+                    "Install Treeolive's optional `sass` extra or Dart Sass: "
+                    "https://sass-lang.com/install"
+                ),
                 id=f"{CoreConfig.name}.W004",
             )
         ]

@@ -4,7 +4,7 @@ name = "treeolive-tech"
 version = "0.1.0"
 readme = "README.md"
 requires-python = ">=3.14"
-dependencies = ["treeolive[postgres,vercel]>=0.1.0a1"]
+dependencies = ["treeolive[postgres,sass,vercel]>=0.1.0a1"]
 
 [tool.uv.sources]
 treeolive = { workspace = true }

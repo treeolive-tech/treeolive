@@ -8,6 +8,7 @@ import subprocess
 import threading
 import time
 from collections.abc import Iterator, Mapping
+from importlib.util import find_spec
 from pathlib import Path
 from typing import Any, ClassVar, Literal, final
 
@@ -54,7 +55,7 @@ class Sass:
         command-line flags; source maps are off unless requested.
         """
         executable = cls.resolve(sass_executable)
-        command = [executable, "--stdin", *cls._flags(options)]
+        command = [*cls._command_prefix(executable), "--stdin", *cls._flags(options)]
         output.parent.mkdir(parents=True, exist_ok=True)
         cls.run([*command, str(output)], stdin=source)
 
@@ -80,12 +81,21 @@ class Sass:
         return flags
 
     @classmethod
-    def resolve(cls, executable: str | Path | None = None) -> str:
-        """Return the Sass command to run, or explain how to get one.
+    def resolve(cls, executable: str | Path | None = None) -> str | None:
+        """Return an external Sass executable, or `None` for sass-embedded.
 
-        Uses `executable` if given, otherwise the `sass` command on `PATH`.
+        An explicit executable or `"auto"` takes precedence. Otherwise, use
+        sass-embedded without searching `PATH`.
         """
         if executable is not None:
+            if str(executable).casefold() == "auto":
+                if found := shutil.which("sass"):
+                    return found
+                raise SassCompilerError(
+                    "SASS_EXECUTABLE is `auto`, but no `sass` command was found on "
+                    "PATH."
+                )
+
             found = shutil.which(str(Path(executable).expanduser()))
             if found is None:
                 raise SassCompilerError(
@@ -93,31 +103,65 @@ class Sass:
                 )
             return found
 
-        if found := shutil.which("sass"):
-            return found
+        embedded_error: SassCompilerError | None = None
+        if find_spec("sass_embedded") is not None:
+            try:
+                cls._command_prefix(None)
+            except SassCompilerError as error:
+                embedded_error = error
+            else:
+                return None
+
+        if embedded_error is not None:
+            raise SassCompilerError(
+                f"{embedded_error} Set SASS_EXECUTABLE to an explicit executable "
+                "path, or to `auto` to search PATH."
+            ) from embedded_error
 
         raise SassCompilerError(
-            "Dart Sass was not found. Install it so the `sass` command is on your PATH "
-            "(see https://sass-lang.com/install), or set SASS_EXECUTABLE / pass "
-            "`--sass-executable`."
+            "Dart Sass is unavailable. Install Treeolive's optional `sass` extra "
+            '(`pip install "treeolive[sass]"`), or set SASS_EXECUTABLE to an explicit '
+            "executable path or `auto` to search PATH."
         )
+
+    @staticmethod
+    def _command_prefix(executable: str | None) -> list[str]:
+        """Return the command prefix for either external or bundled Dart Sass."""
+        if executable is not None:
+            return [executable]
+
+        from sass_embedded.dart_sass import Release
+
+        bundled = Release.init().get_executable()
+        command = [str(bundled.dart_vm_path), str(bundled.sass_snapshot_path)]
+        if not all(Path(path).is_file() for path in command):
+            raise SassCompilerError(
+                "The Dart Sass binary bundled with sass-embedded was not found."
+            )
+        return command
 
     _versions: ClassVar[dict[str, str]] = {}
 
     @classmethod
-    def version(cls, executable: str) -> str:
+    def version(cls, executable: str | None) -> str:
         """Return what `sass --version` prints, remembered for this process.
 
         Used in the build fingerprints so upgrading Sass rebuilds the CSS. Returns
         `"unknown"` (not remembered) if the command fails; the build itself will
         then report the real problem.
         """
-        if executable not in cls._versions:
+        key = executable or "sass-embedded"
+        if key not in cls._versions:
             try:
-                cls._versions[executable] = cls.run([executable, "--version"]).strip()
+                if executable is None:
+                    from sass_embedded.dart_sass import DART_SASS_VERSION
+
+                    cls._versions[key] = DART_SASS_VERSION
+                else:
+                    cls._versions[key] = cls.run([executable, "--version"]).strip()
             except SassCompilerError:
                 return "unknown"
-        return cls._versions[executable]
+        return cls._versions[key]
 
     @staticmethod
     def run(command: list[str], *, stdin: str | None = None) -> str:
@@ -226,7 +270,7 @@ class SassStatic:
         if not mappings:
             return
         executable = Sass.resolve(sass_executable)
-        command = [executable, *Sass._flags(options)]
+        command = [*Sass._command_prefix(executable), *Sass._flags(options)]
         if update:
             command.append("--update")
         for source, destination in mappings.items():
