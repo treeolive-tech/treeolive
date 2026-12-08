@@ -3,7 +3,7 @@
 
 # Treeolive
 
-**A home for the framework and the learning resources built around it.**
+**A home for the framework, learning resources, and the Treeolive Tech company website and portfolio.**
 
 [Explore the framework](pkg/README.md) · [Browse the learning guide](docs/README.md)
 

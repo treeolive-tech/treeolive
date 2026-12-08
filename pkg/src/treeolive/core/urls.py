@@ -7,7 +7,7 @@ from django.conf import settings
 from django.urls import include, path
 from django.urls.resolvers import URLPattern, URLResolver
 
-from .utils.conf import Conf, project_app_configs
+from ..conf import Settings, project_app_configs
 from .utils.string import normalize_url_path
 
 _used_home_url: bool = False
@@ -56,11 +56,11 @@ def _app_urls() -> list[URLPattern | URLResolver]:
 
     Examples::
 
-        _app_urls()  # [path("blog/", include("app.blog.urls")), path("", include("app.main.urls"))]
+        _app_urls()  # [path("blog/", include("app.blog.urls")), path("", include("app.home.urls"))]
     """
     patterns: list[URLPattern | URLResolver] = []
     home: list[URLPattern | URLResolver] = []
-    home_app: str = getattr(settings, "HOME_APP", None) or "app.main"
+    home_app: str = getattr(settings, "HOME_APP", None) or "app.home"
 
     for config in project_app_configs():
         module = f"{config.name}.urls"
@@ -82,7 +82,7 @@ urlpatterns: list[URLPattern | URLResolver] = []
 if settings.DEBUG:
     from django.conf.urls.static import static
 
-    if Conf.debug_app_enabled(
+    if Settings.debug_app_enabled(
         "django_browser_reload", debug=settings.DEBUG
     ) and apps.is_installed("django_browser_reload"):
         urlpatterns.append(

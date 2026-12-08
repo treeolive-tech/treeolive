@@ -43,7 +43,7 @@
 
 ### 🚀 Production
 
-- [x] `olive collectstatic` builds Sass first, then collects
+- [x] `treeolive collectstatic` builds Sass first, then collects
 - [x] `.scss`, `.sass` and `.gitignore` files are excluded from `STATIC_ROOT`
 - [x] Build output lives outside `STATIC_ROOT`, so `collectstatic` (even with `--clear`) never copies a file onto itself or deletes the compiled CSS
 - [x] Never downloads or installs anything: Sass is a prerequisite you provide
@@ -68,7 +68,7 @@ BOOTSTRAP_INCLUDES = ["content", "layout", "forms", "buttons"]
 SASS_DART_OPTIONS = {"style": "compressed", "source_map": True}
 
 # Lets Django serve and collect the compiled Bootstrap CSS from `.treeolive/static`.
-STATICFILES_DIRS = Conf.staticfiles_dirs(base_dir=BASE_DIR)
+STATICFILES_DIRS = Settings.staticfiles_dirs(base_dir=BASE_DIR)
 ```
 
 ```django
@@ -83,7 +83,7 @@ app/blog/static/blog/css/site.css    ← generated, served as /static/blog/css/s
 ```
 
 ```bash
-olive runserver        # builds, serves, watches
+treeolive runserver        # builds, serves, watches
 ```
 
 ---
@@ -195,14 +195,14 @@ Compiled CSS sits beside its source, so each Sass static folder gets a `.gitigno
 
 | Command                                   | What it does                                        |
 | ----------------------------------------- | --------------------------------------------------- |
-| `olive sass --build`                        | Rebuild Bootstrap (if enabled) and all project Sass |
-| `olive sass --build --if-changed`           | Rebuild only what's stale (what `runserver` uses)   |
-| `olive sass --build --sass-executable PATH` | Use a specific Sass binary                          |
-| `olive collectstatic`                       | Build Sass, then collect (no confirmation prompt)   |
-| `olive collectstatic --no-sass`             | Skip the Sass build                                 |
-| `olive collectstatic --interactive`         | Ask before overwriting, like stock Django           |
+| `treeolive sass --build`                        | Rebuild Bootstrap (if enabled) and all project Sass |
+| `treeolive sass --build --if-changed`           | Rebuild only what's stale (what `runserver` uses)   |
+| `treeolive sass --build --sass-executable PATH` | Use a specific Sass binary                          |
+| `treeolive collectstatic`                       | Build Sass, then collect (no confirmation prompt)   |
+| `treeolive collectstatic --no-sass`             | Skip the Sass build                                 |
+| `treeolive collectstatic --interactive`         | Ask before overwriting, like stock Django           |
 
-`olive collectstatic --dry-run` skips the Sass build.
+`treeolive collectstatic --dry-run` skips the Sass build.
 
 ### What triggers a rebuild?
 
@@ -245,7 +245,7 @@ Always refer to the **`.css`** path relative to the app's `static/` folder.
 ## 🚢 Production checklist
 
 - [ ] Dart Sass available in your build environment (`sass` on `PATH`), or `SASS_EXECUTABLE` set
-- [ ] `olive collectstatic` (builds Sass, then collects)
+- [ ] `treeolive collectstatic` (builds Sass, then collects)
 - [ ] `DEBUG=False`, so tags only produce static URLs and never compile
 
 ---
@@ -265,27 +265,27 @@ The folder is general-purpose: other Treeolive features can use their own subfol
 
 ## 🧩 Module map
 
-| Module                                  | Responsibility                                                             |
-| --------------------------------------- | -------------------------------------------------------------------------- |
-| `utils.Sass`                            | Find Sass, build CLI flags, compile source text                            |
-| `utils.SassStatic`                      | Discover app static folders, map CSS → source, compile beside sources      |
-| `utils.SassBootstrap`                   | Bootstrap paths, component list, entry SCSS generation, compilation        |
-| `utils.SassGitignore`                   | Maintain the managed `.gitignore` block for generated CSS                  |
-| `utils.SassWatcher`                     | Poll folders, rebuild on change, wire up browser reload                    |
-| `management/commands/sass`              | `olive sass`: fingerprints and build orchestration                           |
-| `management/commands/runserver`         | Build before serving                                                       |
-| `management/commands/collectstatic`     | Build before collecting; exclude Sass sources and `.gitignore` files       |
-| `core.utils.treeolive_dir.TreeoliveDir`       | Locate and create the project's `.treeolive` folder (with a `*` `.gitignore`) |
-| `core.utils.conf.Conf.staticfiles_dirs` | Add `.treeolive/static` to `STATICFILES_DIRS`                                 |
-| `templatetags/sass`                     | `bootstrap_css*`, `sass_url`, `sass_css`                                   |
-| `types.BootstrapIncludesType`           | `list[str] \| Literal["__all__"] \| None`                                  |
+| Module                                   | Responsibility                                                             |
+| ---------------------------------------- | -------------------------------------------------------------------------- |
+| `utils.Sass`                             | Find Sass, build CLI flags, compile source text                            |
+| `utils.SassStatic`                       | Discover app static folders, map CSS → source, compile beside sources      |
+| `utils.SassBootstrap`                    | Bootstrap paths, component list, entry SCSS generation, compilation        |
+| `utils.SassGitignore`                    | Maintain the managed `.gitignore` block for generated CSS                  |
+| `utils.SassWatcher`                      | Poll folders, rebuild on change, wire up browser reload                    |
+| `management/commands/sass`               | `treeolive sass`: fingerprints and build orchestration                         |
+| `management/commands/runserver`          | Build before serving                                                       |
+| `management/commands/collectstatic`      | Build before collecting; exclude Sass sources and `.gitignore` files       |
+| `conf.TreeoliveDir`                      | Locate and create the project's `.treeolive` folder (with a `*` `.gitignore`) |
+| `conf.Settings.staticfiles_dirs`             | Add `.treeolive/static` to `STATICFILES_DIRS`                              |
+| `templatetags/sass`                      | `bootstrap_css*`, `sass_url`, `sass_css`                                   |
+| `types.BootstrapIncludesType`             | `list[str] \| Literal["__all__"] \| None`                                  |
 
 ---
 
 ## ⚠️ Good to know
 
 - Bootstrap CSS is written to **your project's** `.treeolive` folder, never to the installed package, so projects sharing a virtual environment don't collide and read-only installs work.
-- Upgrading from an earlier version? Add the `STATICFILES_DIRS` line, make sure Dart Sass is installed, then run `olive sass --build`. Any old `compiled.css`, `.settings-hash` or `.sass-settings-hash` inside the package's `static/` folder can be deleted, and so can `.treeolive/node` if an earlier version created it.
+- Upgrading from an earlier version? Add the `STATICFILES_DIRS` line, make sure Dart Sass is installed, then run `treeolive sass --build`. Any old `compiled.css`, `.settings-hash` or `.sass-settings-hash` inside the package's `static/` folder can be deleted, and so can `.treeolive/node` if an earlier version created it.
 - Partials (`_*.scss`) never produce their own CSS.
 - The Bootstrap SCSS directory is always a load path for your Sass, even with `BOOTSTRAP_INCLUDES = None`, so your `@use`/`@import` behavior doesn't change when you toggle Bootstrap.
 - `BOOTSTRAP_INCLUDES = []` is **not** the same as `None`: `[]` still builds the base, helpers and utilities.

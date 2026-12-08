@@ -4,12 +4,10 @@
 import hashlib
 import json
 import re
-from collections.abc import Iterable
 from typing import Any
 
 __all__: list[str] = [
     "fingerprint",
-    "max_length_from_choices",
     "normalize_url_path",
 ]
 
@@ -23,18 +21,6 @@ def fingerprint(data: Any) -> str:
     """
     payload = json.dumps(data, sort_keys=True, default=str).encode()
     return hashlib.sha256(payload).hexdigest()
-
-
-def max_length_from_choices(choices: Iterable[tuple[str, Any]]) -> int:
-    """Return the length of the longest stored value in `choices`, or ``0`` if empty.
-
-    Examples::
-
-        max_length_from_choices([("pending", "Pending"), ("archived", "Archived")])  # 8
-        max_length_from_choices([(s.value, s.name) for s in Status])  # for a StrEnum
-        max_length_from_choices([])  # 0
-    """
-    return max((len(value) for value, _ in choices), default=0)
 
 
 def normalize_url_path(

@@ -2,7 +2,7 @@
 
 # {{ project_name }}
 
-**A Django project, powered by [Treeolive Framework](https://github.com/treeolive-tech/treeolive).**
+**A Django project, powered by [{{ pkg_verbose_name }}](https://github.com/treeolive-tech/{{ pkg_name }}).**
 
 </div>
 

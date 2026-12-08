@@ -1,11 +1,11 @@
 # ramani: pyproject.toml
 [tool.uv.workspace]
-members = ["pkg", "docs"]
+members = ["pkg", "apps/treeolive"]
 
 [dependency-groups]
 dev = [
-    "django-stubs>=6.1.2",
-    "djlint>=1.54.2",
+    "django-stubs>=6.1.3",
+    "djlint>=1.54.5",
     "pre-commit>=4.7.0",
     "ramani>=0.1.1",
 ]

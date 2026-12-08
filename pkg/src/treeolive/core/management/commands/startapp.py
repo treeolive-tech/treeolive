@@ -8,11 +8,11 @@ from django.conf import settings
 from django.core.management.base import CommandError
 from django.core.management.commands.startapp import Command as StartAppCommand
 
-from ...utils.commands import OliveCommand, Verbosity
-from ...utils.console import Style
+from ..base import TreeoliveCommand
+from ..console import Style
 
 
-class Command(StartAppCommand, OliveCommand):
+class Command(StartAppCommand, TreeoliveCommand):
     help = "Create an app in `APP_DIR` with its AppConfig `name` set to `<APP_DIR name>.<app name>`."
 
     def handle(self, **options: Any) -> None:
@@ -20,8 +20,8 @@ class Command(StartAppCommand, OliveCommand):
 
         Examples::
 
-            olive startapp blog  # app/blog/ is created and apps.py has name = "app.blog"
-            olive startapp blog elsewhere  # CommandError: apps are always created in app/
+            treeolive startapp blog  # app/blog/ is created and apps.py has name = "app.blog"
+            treeolive startapp blog elsewhere  # CommandError: apps are always created in app/
         """
         prefix: str = settings.APP_DIR.name
         if options["directory"]:
@@ -49,12 +49,11 @@ class Command(StartAppCommand, OliveCommand):
             ),
             encoding="utf-8",
         )
-        self.write_output(
+        self.log(
             [
                 ("Created ", Style.SUCCESS),
                 (f"{prefix}.{options['name']}", Style.HIGHLIGHT),
                 (" in ", Style.SUCCESS),
                 (str(target), Style.HIGHLIGHT),
-            ],
-            verbosity=Verbosity(options["verbosity"]),
+            ]
         )

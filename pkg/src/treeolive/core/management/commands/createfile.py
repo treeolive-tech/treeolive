@@ -1,12 +1,12 @@
 # ramani: pkg/src/treeolive/core/management/commands/createfile.py
-"""``olive createfile``: create or remove `manage.py`, `asgi.py`, `wsgi.py` or `deploy.yml`.
+"""``treeolive createfile``: create or remove `manage.py`, `asgi.py`, `wsgi.py` or `deploy.yml`.
 
 Examples::
 
-    olive createfile manage
-    olive createfile asgi --set
-    olive createfile wsgi --remove --reset
-    olive createfile deploy --overwrite
+    treeolive createfile manage
+    treeolive createfile asgi --set
+    treeolive createfile wsgi --remove --reset
+    treeolive createfile deploy --overwrite
 """
 
 import re
@@ -17,9 +17,10 @@ from typing import Any, Literal
 from django.conf import settings
 from django.core.management.base import CommandError
 
+from .... import PKG_NAME
 from ...apps import CoreConfig
-from ...utils.commands import OliveCommand, Verbosity
-from ...utils.console import Style
+from ..base import TreeoliveCommand
+from ..console import Style
 
 type _Result = Literal["wrote", "same", "differs"]
 
@@ -91,7 +92,7 @@ def _set_setting(name: str, value: str) -> bool:
     return True
 
 
-class Command(OliveCommand):
+class Command(TreeoliveCommand):
     help = "Create or remove manage.py, asgi.py, wsgi.py or deploy.yml."
 
     def add_arguments(self, parser: ArgumentParser) -> None:
@@ -123,9 +124,9 @@ class Command(OliveCommand):
 
         Examples::
 
-            olive createfile asgi --set  # app/asgi.py is written, ASGI_APPLICATION = "app.asgi.application"
-            olive createfile asgi --remove --reset  # deleted, ASGI_APPLICATION = "treeolive.core.management.asgi.application"
-            olive createfile manage --set  # CommandError: --set only applies to asgi and wsgi
+            treeolive createfile asgi --set  # app/asgi.py is written, ASGI_APPLICATION = "app.asgi.application"
+            treeolive createfile asgi --remove --reset  # deleted, ASGI_APPLICATION = "treeolive.core.asgi.application"
+            treeolive createfile manage --set  # CommandError: --set only applies to asgi and wsgi
         """
         name: str = options["file"]
         if (options["set"] or options["reset"]) and name not in SERVERS:
@@ -137,43 +138,36 @@ class Command(OliveCommand):
 
         folder: Path = options["dir"] or _default_dir(name)
         file = folder / FILENAMES[name]
-        verbosity = Verbosity(options["verbosity"])
 
         if options["remove"]:
             if file.is_file():
                 file.unlink()
-                self.write_output(f"Removed {file}", Style.SUCCESS, verbosity=verbosity)
+                self.log(f"Removed {file}", Style.SUCCESS)
             else:
-                self.write_output(f"{file} does not exist.", Style.WARNING, stderr=True)
+                self.log(f"{file} does not exist.", Style.WARNING)
         else:
             text = (TEMPLATES / f"{file.name}-tpl").read_text(encoding="utf-8")
+            text = text.replace("{{ pkg_name }}", PKG_NAME)
             match _write(file, text, overwrite=options["overwrite"]):
                 case "wrote":
-                    self.write_output(
-                        f"Wrote {file}", Style.SUCCESS, verbosity=verbosity
-                    )
+                    self.log(f"Wrote {file}", Style.SUCCESS)
                 case "same":
-                    self.write_output(
-                        f"{file} is already up to date.", verbosity=verbosity
-                    )
+                    self.log(f"{file} is already up to date.")
                 case "differs":
-                    self.write_output(
+                    self.log(
                         f"{file} differs from the template; use --overwrite to replace it.",
                         Style.WARNING,
-                        stderr=True,
                     )
 
         if options["set"]:
             value = f"{folder.name}.{name}.application"
         elif options["reset"]:
-            value = f"treeolive.core.management.{name}.application"
+            value = f"{PKG_NAME}.core.{name}.application"
         else:
             return
 
         setting = f"{name.upper()}_APPLICATION"
         if _set_setting(setting, value):
-            self.write_output(
-                f"Set {setting} to {value}", Style.SUCCESS, verbosity=verbosity
-            )
+            self.log(f"Set {setting} to {value}", Style.SUCCESS)
         else:
-            self.write_output(f"{setting} is already {value}.", verbosity=verbosity)
+            self.log(f"{setting} is already {value}.")

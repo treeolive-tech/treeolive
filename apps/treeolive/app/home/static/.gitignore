@@ -1,0 +1,7 @@
+# ramani: apps/treeolive/app/home/static/.gitignore
+# >>> treeolive sass: generated CSS (managed automatically, do not edit) >>>
+/home/css/mock-extra.css
+/home/css/mock-extra.css.map
+/home/css/mock.css
+/home/css/mock.css.map
+# <<< treeolive sass <<<

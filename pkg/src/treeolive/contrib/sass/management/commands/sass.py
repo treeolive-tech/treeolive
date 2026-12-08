@@ -1,20 +1,21 @@
 # ramani: pkg/src/treeolive/contrib/sass/management/commands/sass.py
 import shutil
+from importlib.metadata import version
 from pathlib import Path
 from typing import Any
 
 from django.conf import settings
 from django.core.management.base import CommandError
 
-from .....core.utils.commands import OliveCommand, Verbosity
-from .....core.utils.console import Style
+from ..... import PKG_NAME
+from .....conf import TreeoliveDir
+from .....core.management.base import TreeoliveCommand, Verbosity
+from .....core.management.console import Style
 from .....core.utils.string import fingerprint
-from .....core.utils.treeolive_dir import TreeoliveDir
-from .....core.utils.version import Version
 from ...utils import Sass, SassBootstrap, SassGitignore, SassStatic
 
 
-class Command(OliveCommand):
+class Command(TreeoliveCommand):
     help: str = (
         "Manage Sass: --build compiles Bootstrap (if BOOTSTRAP_INCLUDES is set) "
         "and the .scss/.sass files in app static folders"
@@ -47,7 +48,6 @@ class Command(OliveCommand):
         self.build(
             if_changed=options["if_changed"],
             sass_executable=options["sass_executable"],
-            verbosity=Verbosity(options["verbosity"]),
         )
 
     def build(
@@ -55,7 +55,6 @@ class Command(OliveCommand):
         *,
         if_changed: bool = False,
         sass_executable: str | Path | None = None,
-        verbosity: Verbosity = Verbosity.NORMAL,
     ) -> None:
         """Compile Bootstrap (optional) and the project's Sass files.
 
@@ -92,7 +91,7 @@ class Command(OliveCommand):
             "SASS_DART_OPTIONS": getattr(settings, "SASS_DART_OPTIONS", None),
             "sass_executable": sass_executable,
             "sass_version": sass_version,
-            "treeolive_version": Version.get("treeolive").output,
+            f"{PKG_NAME}_version": version(PKG_NAME),
         }
         sass_fingerprint = fingerprint(shared_fingerprint_data)
         bootstrap_fingerprint = fingerprint(
@@ -146,11 +145,9 @@ class Command(OliveCommand):
                     SassGitignore.sync(folder)
 
         if includes is None and not sass_dirs:
-            self.write_output(
+            self.log(
                 "Nothing to compile: BOOTSTRAP_INCLUDES is None and no Sass files were found.",
                 Style.WARNING,
-                stderr=True,
-                verbosity=verbosity,
                 min_verbosity=Verbosity.VERBOSE,
             )
             return
@@ -160,8 +157,4 @@ class Command(OliveCommand):
         SassStatic.stamp_file().parent.mkdir(parents=True, exist_ok=True)
         SassStatic.stamp_file().write_text(sass_fingerprint, encoding="utf-8")
         if built:
-            self.write_output(
-                "Compiled SCSS.",
-                Style.SUCCESS,
-                verbosity=verbosity,
-            )
+            self.log("Compiled SCSS.", Style.SUCCESS)

@@ -19,7 +19,7 @@ def _prepare(path: str) -> None:
     """In development, compile `path`'s source if stale and watch it for changes.
 
     Runs once per CSS path. Does nothing when `DEBUG` is off (production CSS is built
-    by `olive collectstatic`) or when no matching source exists in an app's `static/`
+    by `treeolive collectstatic`) or when no matching source exists in an app's `static/`
     folder.
     """
     if not settings.DEBUG or path in _prepared:

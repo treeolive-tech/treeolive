@@ -1,9 +1,10 @@
-"""For development, run `treeolive` or `olive` instead."""
+"""For development, run `{{ pkg_name }}` instead."""
 
 from os import environ
 
-from treeolive.core.utils.conf import settings_module
+from {{ pkg_name }}.conf import load_project_env, settings_module
 
+load_project_env()
 environ.setdefault(key="DJANGO_SETTINGS_MODULE", value=settings_module())
 
 if __name__ == "__main__":
