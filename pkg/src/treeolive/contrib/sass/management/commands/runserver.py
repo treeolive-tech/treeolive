@@ -11,7 +11,8 @@ from .....core.management.base import Verbosity
 
 class Command(RunserverCommand):
     def inner_run(self, *args: Any, **options: Any) -> None:
-        """Recompile SCSS only if the watched settings changed, then run the server."""
+        """Check settings, recompile SCSS only if they changed, then run the server."""
+        self.check(tags=["bootstrap"])  # fail on a missing extra before building
         call_command(
             "sass",
             build=True,

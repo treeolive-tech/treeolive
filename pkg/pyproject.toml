@@ -1,11 +1,11 @@
 # ramani: pkg/pyproject.toml
 [build-system]
-requires = ["uv_build>=0.13.13,<0.14.0"]
+requires = ["uv_build>=0.13.14,<0.14.0"]
 build-backend = "uv_build"
 
 [project]
 name = "treeolive"
-version = "0.1.0a1"
+version = "0.1.0a2"
 description = "Django, minus the setup tax."
 readme = "README.md"
 license = "MIT"
@@ -45,11 +45,13 @@ dependencies = [
 
 [project.scripts]
 treeolive = "treeolive.core.management.cli:main"
+trv = "treeolive.core.management.cli:main"
 
 [project.optional-dependencies]
+bootstrap = ["bootstrap6[icons]>=6.0.0a2.post1", "treeolive[sass]"]
 postgres = ["psycopg[binary,pool]>=3.3.10"]
 sass = ["sass-embedded>=0.1.5"]
-vercel = ["vercel>=0.13.4"]
+vercel = ["vercel>=0.13.5"]
 
 [project.urls]
 Repository = "https://github.com/treeolive-tech/treeolive.git"

@@ -2,6 +2,7 @@
 """Compose Treeolive's recommended Django settings."""
 
 from collections.abc import Sequence
+from importlib.util import find_spec
 from os import getenv
 from pathlib import Path
 from typing import ClassVar, final
@@ -132,18 +133,41 @@ class Settings:
         *,
         base_dir: Path,
     ) -> list[str | Path | tuple[str, str | Path]]:
-        """Return `dirs` followed by Treeolive's generated static folder.
+        """Return `dirs` followed by Treeolive's own static folders.
 
         Your folders come first, so a file there wins over one of the same name in
-        `.treeolive/static`. That folder holds generated files such as compiled
-        Bootstrap CSS, so Django can serve it in development and `collectstatic` can
-        collect it. A repeat of it in `dirs` is dropped.
+        Treeolive's. Ours are Bootstrap's JavaScript and the Bootstrap Icons font, when
+        the `bootstrap` extra is installed, and `.treeolive/static`, which holds
+        generated files such as compiled Bootstrap CSS. A repeat of `.treeolive/static`
+        in `dirs` is dropped.
+
+        Examples::
+
+            Settings.staticfiles_dirs([], base_dir=BASE_DIR)
+            # [("vendor/bootstrap/js", ...), ("vendor/bootstrap-icons", ...), BASE_DIR / ".treeolive/static"]
+            # {% static "vendor/bootstrap/js/bootstrap.bundle.min.js" %}
+            # {% static "vendor/bootstrap-icons/bootstrap-icons.min.css" %}
         """
         ours = TreeoliveDir.static_dir(base_dir)
         return [
             *(d for d in dirs if isinstance(d, (list, tuple)) or Path(d) != ours),
+            *cls._bootstrap_dirs(),
             ours,
         ]
+
+    @staticmethod
+    def _bootstrap_dirs() -> list[tuple[str, Path]]:
+        """Return the Bootstrap JavaScript and icon font folders that are installed."""
+        dirs: list[tuple[str, Path]] = []
+        if find_spec("bootstrap6"):
+            from bootstrap6 import folder
+
+            dirs.append(("vendor/bootstrap/js", folder("js")))
+        if find_spec("bootstrap_icons"):
+            from bootstrap_icons import folder
+
+            dirs.append(("vendor/bootstrap-icons", folder("font")))
+        return dirs
 
     @classmethod
     def middleware(cls, middlewares: list[str], *, debug: bool = False) -> list[str]:

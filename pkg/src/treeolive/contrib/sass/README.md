@@ -15,7 +15,7 @@
 
 ### 🅱️ Bootstrap
 
-- [x] Compiles the **vendored Bootstrap SCSS** to a single `compiled.css` in your project's `.treeolive/static/`, never inside the installed package
+- [x] Compiles the Bootstrap SCSS from the [`bootstrap6`](https://pypi.org/project/bootstrap6/) package to a single `compiled.css` in your project's `.treeolive/static/`, never inside the installed package
 - [x] Picks only the components you ask for via `BOOTSTRAP_INCLUDES`
 - [x] Always includes `root`, `helpers` and `utilities/api`
 - [x] Supports the full bundle with `"__all__"`
@@ -52,18 +52,21 @@
 ### 🛡️ Safety nets
 
 - [x] System check `treeolive.core.E001` errors if `BOOTSTRAP_INCLUDES`, `SASS_DART_OPTIONS`, `SASS_EXECUTABLE` or `SASS_GITIGNORE` is set but `treeolive.contrib.sass` is not in `INSTALLED_APPS`
-- [x] Clear `SassCompilerError` messages when Sass can't be found or run, with a pointer to installing it
+- [x] System check `treeolive.core.E003` errors if `BOOTSTRAP_INCLUDES` is set but the `bootstrap` extra is not installed
+- [x] Clear `SassCompilerError` messages when Sass or Bootstrap can't be found or run, with a pointer to installing it
 
 ---
 
 ## ⚡ Quick start
 
-Install Treeolive with its optional Sass extra to use the bundled compiler:
+Install Treeolive with its optional `bootstrap` extra for Bootstrap, Bootstrap Icons and the bundled Sass compiler:
 
 ```bash
-uv add "treeolive[sass]"
-# or: pip install "treeolive[sass]"
+uv add "treeolive[bootstrap]"
+# or: pip install "treeolive[bootstrap]"
 ```
+
+For Sass without Bootstrap, install the `sass` extra instead and set `BOOTSTRAP_INCLUDES = None`.
 
 Alternatively, install [Dart Sass](https://sass-lang.com/install) and set `SASS_EXECUTABLE = "auto"` to explicitly use the first `sass` command found on your `PATH`, or set it to the executable's exact path.
 
@@ -98,7 +101,7 @@ treeolive runserver        # builds, serves, watches
 ## 📦 Requirements
 
 - Python **3.14+** and Django **6.1+**
-- The optional **`sass` extra** bundles Dart Sass for supported platform wheels. Without it, set `SASS_EXECUTABLE` to a specific Sass executable path, or to `"auto"` to opt into searching `PATH` ([install options](https://sass-lang.com/install))
+- The optional **`bootstrap` extra** installs `bootstrap6[icons]` and the `sass` extra. The optional **`sass` extra** bundles Dart Sass for supported platform wheels. Without it, set `SASS_EXECUTABLE` to a specific Sass executable path, or to `"auto"` to opt into searching `PATH` ([install options](https://sass-lang.com/install))
 - `django-browser-reload` (installed with Treeolive) for live reload in development
 
 Treeolive does not download Sass at runtime. It uses the bundled compiler when the `sass` extra is installed. It never searches `PATH` unless you explicitly set `SASS_EXECUTABLE = "auto"`; you can also set `SASS_EXECUTABLE` to the exact path of an external Sass executable. Existing projects need one settings change: add the `STATICFILES_DIRS` line from the quick start.
@@ -109,7 +112,7 @@ Treeolive does not download Sass at runtime. It uses the bundled compiler when t
 
 ```mermaid
 flowchart LR
-    B[Bootstrap SCSS<br/>resources/vendor/bootstrap/scss] -->|BOOTSTRAP_INCLUDES| BC[.treeolive/static/vendor/bootstrap/css/compiled.css]
+    B[Bootstrap SCSS<br/>from bootstrap6] -->|BOOTSTRAP_INCLUDES| BC[.treeolive/static/vendor/bootstrap/css/compiled.css]
     P[app/*/static/**/*.scss] -->|Dart Sass --update| PC[CSS beside each source]
     BC --> F[Django staticfiles finders]
     PC --> F
@@ -121,7 +124,7 @@ flowchart LR
 
 |               | Source                                                 | Compiled output                                                      | Static path                         |
 | ------------- | ------------------------------------------------------ | -------------------------------------------------------------------- | ----------------------------------- |
-| **Bootstrap** | `treeolive.contrib.sass/resources/vendor/bootstrap/scss/` | `.treeolive/static/vendor/bootstrap/css/compiled.css` (in your project) | `vendor/bootstrap/css/compiled.css` |
+| **Bootstrap** | `bootstrap6.scss_path()` (the `bootstrap6` package) | `.treeolive/static/vendor/bootstrap/css/compiled.css` (in your project) | `vendor/bootstrap/css/compiled.css` |
 | **Project**   | `app/<name>/static/<path>.scss` or `.sass`             | Beside the source as `<path>.css`                                    | Same path, `.css` extension         |
 
 Example: `app/blog/static/blog/css/site.scss` → `app/blog/static/blog/css/site.css` → `static/blog/css/site.css`.
@@ -220,6 +223,7 @@ Compiled CSS sits beside its source, so each Sass static folder gets a `.gitigno
 | `SASS_DART_OPTIONS`                       |    ✅     |              ✅ full              |
 | `SASS_EXECUTABLE` / `--sass-executable`   |    ✅     |              ✅ full              |
 | `treeolive` version                          |    ✅     |              ✅ full              |
+| `bootstrap6` version                      |    ✅     |              ✅ full              |
 | Installed Sass version (`sass --version`) |    ✅     |              ✅ full              |
 | Bootstrap `compiled.css` missing          |    ✅     |                 –                 |
 
@@ -251,7 +255,7 @@ Always refer to the **`.css`** path relative to the app's `static/` folder.
 
 ## 🚢 Production checklist
 
-- [ ] Install the `sass` extra, or set `SASS_EXECUTABLE` to an external path / `"auto"`
+- [ ] Install the `bootstrap` or `sass` extra, or set `SASS_EXECUTABLE` to an external path / `"auto"`
 - [ ] `treeolive collectstatic` (builds Sass, then collects)
 - [ ] `DEBUG=False`, so tags only produce static URLs and never compile
 
@@ -276,14 +280,14 @@ The folder is general-purpose: other Treeolive features can use their own subfol
 | ---------------------------------------- | -------------------------------------------------------------------------- |
 | `utils.Sass`                             | Find Sass, build CLI flags, compile source text                            |
 | `utils.SassStatic`                       | Discover app static folders, map CSS → source, compile beside sources      |
-| `utils.SassBootstrap`                    | Bootstrap paths, component list, entry SCSS generation, compilation        |
+| `utils.SassBootstrap`                    | Component list, entry SCSS generation, compilation (Sass from `bootstrap6`) |
 | `utils.SassGitignore`                    | Maintain the managed `.gitignore` block for generated CSS                  |
 | `utils.SassWatcher`                      | Poll folders, rebuild on change, wire up browser reload                    |
 | `management/commands/sass`               | `treeolive sass`: fingerprints and build orchestration                         |
 | `management/commands/runserver`          | Build before serving                                                       |
 | `management/commands/collectstatic`      | Build before collecting; exclude Sass sources and `.gitignore` files       |
 | `conf.TreeoliveDir`                      | Locate and create the project's `.treeolive` folder (with a `*` `.gitignore`) |
-| `conf.Settings.staticfiles_dirs`             | Add `.treeolive/static` to `STATICFILES_DIRS`                              |
+| `conf.Settings.staticfiles_dirs`             | Add `.treeolive/static`, Bootstrap's JS and the icon font to `STATICFILES_DIRS` |
 | `templatetags/sass`                      | `bootstrap_css*`, `sass_url`, `sass_css`                                   |
 | `types.BootstrapIncludesType`             | `list[str] \| Literal["__all__"] \| None`                                  |
 
@@ -292,7 +296,9 @@ The folder is general-purpose: other Treeolive features can use their own subfol
 ## ⚠️ Good to know
 
 - Bootstrap CSS is written to **your project's** `.treeolive` folder, never to the installed package, so projects sharing a virtual environment don't collide and read-only installs work.
-- Upgrading from an earlier version? Add the `STATICFILES_DIRS` line, install the `sass` extra (or provide Dart Sass externally), then run `treeolive sass --build`. Any old `compiled.css`, `.settings-hash` or `.sass-settings-hash` inside the package's `static/` folder can be deleted, and so can `.treeolive/node` if an earlier version created it.
+- Upgrading from an earlier version? Add the `STATICFILES_DIRS` line, install the `bootstrap` extra (or the `sass` extra with Dart Sass), then run `treeolive sass --build`. Any old `compiled.css`, `.settings-hash` or `.sass-settings-hash` inside the package's `static/` folder can be deleted, and so can `.treeolive/node` if an earlier version created it.
+- Bootstrap's Sass comes from the `bootstrap6` package (the `bootstrap` extra, which also brings Bootstrap Icons and the `sass` extra), so `BOOTSTRAP_INCLUDES` names must exist in the installed version. The `datepicker` name is gone: its styles now ship with `forms`.
+- `Settings.staticfiles_dirs` also serves Bootstrap's JavaScript at `vendor/bootstrap/js/` and the Bootstrap Icons font at `vendor/bootstrap-icons/`, from the `bootstrap6` and `bootstrap-icons` packages.
 - Partials (`_*.scss`) never produce their own CSS.
 - The Bootstrap SCSS directory is always a load path for your Sass, even with `BOOTSTRAP_INCLUDES = None`, so your `@use`/`@import` behavior doesn't change when you toggle Bootstrap.
 - `BOOTSTRAP_INCLUDES = []` is **not** the same as `None`: `[]` still builds the base, helpers and utilities.

@@ -127,6 +127,25 @@ def app_folders_are_installed(**kwargs: Any) -> list[CheckMessage]:
     return messages
 
 
+@register("settings", "bootstrap")
+def bootstrap_is_installed(**kwargs: Any) -> list[CheckMessage]:
+    """Ensure the `bootstrap` extra is installed when `BOOTSTRAP_INCLUDES` is set."""
+    from ..contrib.sass.utils import SassBootstrap
+
+    if (
+        getattr(settings, "BOOTSTRAP_INCLUDES", None) is None
+        or SassBootstrap.available()
+    ):
+        return []
+    return [
+        Error(
+            "BOOTSTRAP_INCLUDES is set, but Bootstrap is not installed.",
+            hint='Install the extra: pip install "treeolive[bootstrap]". Or set BOOTSTRAP_INCLUDES = None.',
+            id=f"{CoreConfig.name}.E003",
+        )
+    ]
+
+
 @register("settings")
 def sass_is_available(**kwargs: Any) -> list[CheckMessage]:
     """In development, warn when Sass is needed but cannot be found."""
@@ -142,7 +161,7 @@ def sass_is_available(**kwargs: Any) -> list[CheckMessage]:
             Warning(
                 str(error),
                 hint=(
-                    "Install Treeolive's optional `sass` extra or Dart Sass: "
+                    "Install Treeolive's optional `bootstrap` or `sass` extra, or Dart Sass: "
                     "https://sass-lang.com/install"
                 ),
                 id=f"{CoreConfig.name}.W004",

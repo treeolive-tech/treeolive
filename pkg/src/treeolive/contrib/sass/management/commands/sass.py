@@ -77,6 +77,12 @@ class Command(TreeoliveCommand):
         options = dict(getattr(settings, "SASS_DART_OPTIONS", None) or {})
         manage_gitignore = bool(getattr(settings, "SASS_GITIGNORE", True))
         extra_load_paths = list(options.pop("load_paths", []))
+        # Bootstrap's Sass stays on the load path when installed, even if Bootstrap is off.
+        bootstrap_paths = (
+            [str(SassBootstrap.source_dir())]
+            if includes is not None or SassBootstrap.available()
+            else []
+        )
         sass_dirs = SassStatic.sass_dirs()
 
         # Find Sass first so its version can be part of the fingerprints. Skipped when
@@ -92,6 +98,7 @@ class Command(TreeoliveCommand):
             "sass_executable": sass_executable,
             "sass_version": sass_version,
             f"{PKG_NAME}_version": version(PKG_NAME),
+            "bootstrap6_version": version("bootstrap6") if bootstrap_paths else None,
         }
         sass_fingerprint = fingerprint(shared_fingerprint_data)
         bootstrap_fingerprint = fingerprint(
@@ -113,7 +120,7 @@ class Command(TreeoliveCommand):
         )
 
         load_paths = [
-            str(SassBootstrap.SOURCE_DIR),
+            *bootstrap_paths,
             *(str(folder) for folder in sass_dirs),
             *extra_load_paths,
         ]

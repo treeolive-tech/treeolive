@@ -12,11 +12,11 @@
 
 ```bash
 uv sync
-uv run olive migrate
-uv run olive runserver
+uv run trv migrate
+uv run trv runserver
 ```
 
-This project includes Treeolive's optional Sass extra, so its bundled Dart Sass compiler is ready to use. To omit the extra, remove `[sass]` from the Treeolive dependency in `pyproject.toml` and set `SASS_EXECUTABLE` in `app/settings.py` to an executable path, or to `"auto"` to opt into searching `PATH`.
+This project includes Treeolive's optional Bootstrap extra: Bootstrap, Bootstrap Icons and a bundled Dart Sass compiler are ready to use. To drop Bootstrap but keep Sass, change `[bootstrap]` to `[sass]` in the Treeolive dependency in `pyproject.toml` and set `BOOTSTRAP_INCLUDES = None`. To drop both, remove the extra and set `SASS_EXECUTABLE` in `app/settings.py` to an executable path, or to `"auto"` to opt into searching `PATH`.
 
 ## Make it yours
 

@@ -19,9 +19,9 @@ jobs:
 
       - name: Generate manage.py, asgi.py and wsgi.py, and point settings at them
         run: |
-          uv run olive createfile manage --overwrite
-          uv run olive createfile asgi --overwrite --set
-          uv run olive createfile wsgi --overwrite --set
+          uv run trv createfile manage --overwrite
+          uv run trv createfile asgi --overwrite --set
+          uv run trv createfile wsgi --overwrite --set
 
       - name: Install Dart Sass
         run: npm install --global sass
@@ -31,7 +31,7 @@ jobs:
           DEBUG: "false"
           SECRET_KEY: "treeolive-deploy-check-only-not-a-real-secret-key-with-enough-length-123456789"
           ALLOWED_HOSTS: "example.com"
-        run: uv run olive check --deploy --fail-level WARNING
+        run: uv run trv check --deploy --fail-level WARNING
 
       - name: Push to the deploy branch
         run: |

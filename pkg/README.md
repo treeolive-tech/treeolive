@@ -43,10 +43,10 @@ Every Django project starts with the same afternoon: add the app to `INSTALLED_A
 
 ## Quick start
 
-You need Python 3.14+. Install the optional `sass` extra for a bundled Dart Sass compiler. Without it, explicitly set `SASS_EXECUTABLE` to a Sass executable path or to `"auto"` to search `PATH`.
+You need Python 3.14+. Install the optional `bootstrap` extra for Bootstrap, Bootstrap Icons and a bundled Dart Sass compiler (the `sass` extra is the compiler alone). Without either, explicitly set `SASS_EXECUTABLE` to a Sass executable path or to `"auto"` to search `PATH`.
 
 ```bash
-uv tool install "treeolive[sass]"  # the command and bundled Sass compiler
+uv tool install "treeolive[bootstrap]"  # the command, Bootstrap and a bundled Sass compiler
 treeolive startproject mysite         # create a project
 cd mysite
 treeolive startapp blog               # create app/blog
@@ -54,14 +54,14 @@ treeolive migrate
 treeolive runserver                   # builds Sass, serves, live-reloads
 ```
 
-Prefer pip? `pip install "treeolive[sass]"`. Using Postgres or Vercel? Add an extra:
+Prefer pip? `pip install "treeolive[bootstrap]"`. Using Postgres or Vercel? Add an extra:
 
 ```bash
 uv add "treeolive[postgres]"       # psycopg 3 with the connection pool
 uv add "treeolive[vercel]"
 ```
 
-Run `treeolive help` for the full list of commands.
+`trv` is a shorter alias for `treeolive`. Run `treeolive help` for the full list of commands.
 
 ## What you get
 
@@ -158,7 +158,7 @@ STATICFILES_DIRS = Settings.staticfiles_dirs([], base_dir=BASE_DIR)
 | --------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
 | `Settings.installed_apps`   | Your discovered `app.*` apps, then your defaults, then `treeolive.core`, reload (debug only), compression and staticfiles |
 | `Settings.middleware`       | Your middleware, then compression, then browser reload (debug only)                                                       |
-| `Settings.staticfiles_dirs` | Your folders, then `.treeolive/static` for generated files such as the compiled Bootstrap                                 |
+| `Settings.staticfiles_dirs` | Your folders, then Bootstrap's JS and icon font (with the `bootstrap` extra), then `.treeolive/static` for generated files such as the compiled Bootstrap |
 
 | Setting              | Default          | What it does                                                 |
 | -------------------- | ---------------- | ------------------------------------------------------------ |
@@ -192,7 +192,7 @@ The same loading behavior is used by `treeolive`, `manage.py`, and the generated
 
 ## Sass and Bootstrap
 
-Install Treeolive with `treeolive[sass]` (or configure `SASS_EXECUTABLE` to use an external Sass executable), add the folders you want, and write SCSS.
+Install Treeolive with `treeolive[bootstrap]`, or `treeolive[sass]` for Sass alone (or configure `SASS_EXECUTABLE` to use an external Sass executable), add the folders you want, and write SCSS.
 
 ```django
 {% load sass %}
@@ -205,7 +205,8 @@ app/blog/static/blog/css/site.scss   ← you write this
 app/blog/static/blog/css/site.css    ← generated, served as /static/blog/css/site.css
 ```
 
-- Bootstrap compiles to your project's `.treeolive/static/`, and only the parts listed in `BOOTSTRAP_INCLUDES` are built.
+- Bootstrap's Sass comes from [`bootstrap6`](https://pypi.org/project/bootstrap6/). It compiles to your project's `.treeolive/static/`, and only the parts listed in `BOOTSTRAP_INCLUDES` are built.
+- Bootstrap's JavaScript and the [Bootstrap Icons](https://pypi.org/project/bootstrap-icons/) font are served from `{% static 'vendor/bootstrap/js/bootstrap.bundle.min.js' %}` and `{% static 'vendor/bootstrap-icons/bootstrap-icons.min.css' %}`.
 - Your SCSS compiles beside the source, incrementally, and a background watcher rebuilds on every save, partials included.
 - Compile errors are printed, not thrown, so the dev server keeps running.
 - In production the template tags only emit static URLs, and `treeolive collectstatic` does the build.
@@ -220,7 +221,7 @@ treeolive createfile deploy
 
 That writes `.github/workflows/deploy.yml`. On every push to `main` it generates `manage.py`, `app/asgi.py` and `app/wsgi.py`, points `settings.py` at them, and force-pushes the result to a `deploy` branch. Point your host (Vercel, a VPS, anything that runs a Django project) at that branch.
 
-For a production server, set `DEBUG=false`, `SECRET_KEY`, `ALLOWED_HOSTS` and `DATABASE_URL`, install Treeolive with its `sass` extra (or provide Dart Sass separately), and run `treeolive collectstatic`.
+For a production server, set `DEBUG=false`, `SECRET_KEY`, `ALLOWED_HOSTS` and `DATABASE_URL`, install Treeolive with its `bootstrap` or `sass` extra (or provide Dart Sass separately), and run `treeolive collectstatic`.
 The generated deploy workflow runs `treeolive check --deploy --fail-level WARNING` before pushing the deploy branch.
 
 Want a server to run it on? [`msingi`](https://github.com/treeolive-tech/msingi) provisions an Ubuntu box (Nginx, Certbot, PostgreSQL, uv) from a single GitHub Actions run.
@@ -228,7 +229,7 @@ Want a server to run it on? [`msingi`](https://github.com/treeolive-tech/msingi)
 ## Requirements
 
 - Python **3.14+** and Django **6.1+**
-- The optional **`sass` extra** (bundled Dart Sass), or an explicitly configured external Sass executable
+- The optional **`bootstrap` extra** (Bootstrap, Bootstrap Icons and bundled Dart Sass), the **`sass` extra** (Dart Sass alone), or an explicitly configured external Sass executable
 - Installed with Treeolive: `django-browser-reload`, `django-http-compression[brotli]`, `djangorestframework`, `pillow` and `python-dotenv`
 
 ## Status

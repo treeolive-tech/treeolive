@@ -17,7 +17,6 @@ from django.core.management.base import CommandError
 
 from ...conf import Settings, TreeoliveDir, project_app_configs
 from ...core.management.console import Style, cprint
-from .apps import SassConfig
 
 __all__: list[str] = [
     "Sass",
@@ -392,7 +391,34 @@ class SassBootstrap:
     def __new__(cls):
         raise TypeError(f"{cls.__name__} cannot be instantiated.")
 
-    SOURCE_DIR: ClassVar[Path] = SassConfig.resources / "vendor" / "bootstrap" / "scss"
+    MISSING: ClassVar[str] = (
+        "Bootstrap is not installed. Install Treeolive's optional `bootstrap` extra "
+        '(`pip install "treeolive[bootstrap]"`), or set BOOTSTRAP_INCLUDES = None.'
+    )
+
+    @staticmethod
+    def available() -> bool:
+        """Return whether the `bootstrap` extra is installed.
+
+        Examples::
+
+            SassBootstrap.available()  # True
+        """
+        return find_spec("bootstrap6") is not None
+
+    @classmethod
+    def source_dir(cls) -> Path:
+        """Return Bootstrap's Sass folder, or raise if the `bootstrap` extra is missing.
+
+        Examples::
+
+            SassBootstrap.source_dir()  # Path(".../site-packages/bootstrap6/vendor/scss")
+        """
+        if not cls.available():
+            raise SassCompilerError(cls.MISSING)
+        from bootstrap6 import scss_path
+
+        return scss_path()
 
     STATIC_PATH: ClassVar[str] = "vendor/bootstrap/css/compiled.css"
 
@@ -414,7 +440,7 @@ class SassBootstrap:
     # `root` and the trailing `helpers` / `utilities/api` are always included.
     COMPONENTS: ClassVar[list[str]] = [
         "content", "layout", "forms", "buttons", "accordion", "alert", "avatar",
-        "badge", "breadcrumb", "chip", "card", "carousel", "datepicker", "dialog",
+        "badge", "breadcrumb", "chip", "card", "carousel", "dialog",
         "menu", "list-group", "nav", "nav-overflow", "navbar", "drawer",
         "pagination", "placeholder", "popover", "progress", "spinner", "stepper",
         "toasts", "tooltip", "transitions",
