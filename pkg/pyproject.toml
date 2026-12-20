@@ -51,7 +51,7 @@ trv = "treeolive.core.management.cli:main"
 bootstrap = ["bootstrap6[icons]>=6.0.0a2.post1", "treeolive[sass]"]
 postgres = ["psycopg[binary,pool]>=3.3.10"]
 sass = ["sass-embedded>=0.1.5"]
-vercel = ["vercel>=0.13.5"]
+vercel = ["vercel>=0.13.7"]
 
 [project.urls]
 Repository = "https://github.com/treeolive-tech/treeolive.git"
