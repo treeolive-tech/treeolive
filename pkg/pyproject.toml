@@ -1,6 +1,6 @@
 # ramani: pkg/pyproject.toml
 [build-system]
-requires = ["uv_build>=0.13.14,<0.14.0"]
+requires = ["uv_build>=0.14.0,<0.15.0"]
 build-backend = "uv_build"
 
 [project]
@@ -48,10 +48,10 @@ treeolive = "treeolive.core.management.cli:main"
 trv = "treeolive.core.management.cli:main"
 
 [project.optional-dependencies]
-bootstrap = ["bootstrap6[icons]>=6.0.0a2.post1", "treeolive[sass]"]
-postgres = ["psycopg[binary,pool]>=3.3.10"]
+postgres = ["psycopg[binary,pool]>=3.3.11"]
 sass = ["sass-embedded>=0.1.5"]
-vercel = ["vercel>=0.13.5"]
+bootstrap = ["bootstrap6[icons]>=6.0.0a2.post1", "treeolive[sass]"]
+vercel = ["vercel>=0.13.8", "treeolive[postgres]"]
 
 [project.urls]
 Repository = "https://github.com/treeolive-tech/treeolive.git"
