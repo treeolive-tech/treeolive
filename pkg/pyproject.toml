@@ -1,0 +1,61 @@
+# ramani: pkg/pyproject.toml
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
+
+[project]
+name = "treeolive"
+version = "0.1.0a2"
+description = "Django, minus the setup tax."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Kevin Wasike Wakhisi", email = "kevin@treeolive.tech" }]
+maintainers = [
+    { name = "Kevin Wasike Wakhisi", email = "kevin@treeolive.tech" },
+]
+requires-python = ">=3.14"
+keywords = [
+    "treeolive-tech",
+    "treeolive",
+    "python-package",
+    "framework",
+    "web-framework",
+    "django",
+    "bootstrap",
+    "sass",
+    "cli",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Framework :: Django",
+    "Framework :: Django :: 6.1",
+    "Topic :: Internet :: WWW/HTTP",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+    "django>=6.1.4",
+    "django-browser-reload>=1.21.0",
+    "django-http-compression[brotli]>=1.5.0",
+    "pillow>=13.0.0",
+    "python-dotenv>=1.2.5",
+]
+
+[project.scripts]
+treeolive = "treeolive.core.management.cli:main"
+trv = "treeolive.core.management.cli:main"
+
+[project.optional-dependencies]
+postgres = ["psycopg[binary,pool]>=3.3.11"]
+sass = ["sass-embedded>=0.1.5"]
+bootstrap = ["bootstrap6[icons]>=6.0.0a2.post1", "treeolive[sass]"]
+# vercel = ["vercel>=0.13.8", "treeolive[postgres]"]
+
+[project.urls]
+Repository = "https://github.com/treeolive-tech/treeolive.git"

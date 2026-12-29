@@ -1,0 +1,15 @@
+# ramani: site/admin/.gitignore
+# Environment
+/.trv/
+/.env*
+
+# SQLite database
+/db.sqlite3
+
+# Static & media files
+/public/
+
+# Deploy files
+/.github/
+/app/*sgi.py
+/manage.py

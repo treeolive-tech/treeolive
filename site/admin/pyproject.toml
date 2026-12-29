@@ -1,0 +1,14 @@
+# ramani: site/admin/pyproject.toml
+[project]
+name = "treeolive-admin"
+version = "0.1.0"
+readme = "README.md"
+requires-python = ">=3.14"
+keywords = ["treeolive-tech", "treeolive", "website", "admin", "portfolio"]
+dependencies = ["treeolive[bootstrap]>=0.1.0a2"]
+
+[tool.uv.sources]
+treeolive = { workspace = true }
+
+[project.urls]
+Homepage = "https://treeolive.tech/" # Planned to be used as the site url
