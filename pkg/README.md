@@ -114,6 +114,8 @@ app/
 
 Change the home app with `HOME_APP = "app.landing"`, and where it is mounted with `HOME_URL = "start"`.
 
+To send visitors of the home URL somewhere else, set `HOME_REDIRECT_URL` to a path, a full URL or a URL name, such as `"admin:index"`. The home app's other routes keep working.
+
 ## Commands
 
 Use `treeolive` anywhere. Commands that need a project (those that touch `app/settings.py`) are hidden, and refuse to run, outside one.
@@ -164,6 +166,7 @@ STATICFILES_DIRS = Settings.staticfiles_dirs([], base_dir=BASE_DIR)
 | -------------------- | ---------------- | ------------------------------------------------------------ |
 | `HOME_APP`           | `"app.home"`     | The app mounted at the home URL, placed last in the URLs     |
 | `HOME_URL`           | `""`             | Where the home app is mounted                                |
+| `HOME_REDIRECT_URL`  | `None`           | Where the home URL redirects to (a path, URL or URL name)    |
 | `ADMIN_URL`          | `"admin"`        | Where the admin lives                                        |
 | `RELOAD_URL`         | `"__reload__"`   | Browser reload endpoint (debug only)                         |
 | `BOOTSTRAP_INCLUDES` | see Sass section | Which Bootstrap parts to compile, or `None` to switch off    |

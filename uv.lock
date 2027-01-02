@@ -1,5 +1,5 @@
 version = 1
-revision = 5
+revision = 3
 requires-python = ">=3.14"
 
 [manifest]
@@ -713,7 +713,7 @@ wheels = [
 
 [[package]]
 name = "treeolive"
-version = "0.1.0a2"
+version = "0.1.0a3"
 source = { editable = "pkg" }
 dependencies = [
     { name = "django" },
