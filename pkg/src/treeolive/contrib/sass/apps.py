@@ -3,7 +3,7 @@ from pathlib import Path
 
 from django.apps import AppConfig
 
-from ... import PKG_NAME
+from ...conf import PKG_NAME
 
 
 class SassConfig(AppConfig):

@@ -1,12 +1,12 @@
 # ramani: pkg/src/treeolive/core/management/commands/createfile.py
-"""``treeolive createfile``: create or remove `manage.py`, `asgi.py`, `wsgi.py` or `deploy.yml`.
+"""``trv createfile``: create or remove `manage.py`, `asgi.py`, `wsgi.py` or `deploy.yml`.
 
 Examples::
 
-    treeolive createfile manage
-    treeolive createfile asgi --set
-    treeolive createfile wsgi --remove --reset
-    treeolive createfile deploy --overwrite
+    trv createfile manage
+    trv createfile asgi --set
+    trv createfile wsgi --remove --reset
+    trv createfile deploy --overwrite
 """
 
 import re
@@ -17,7 +17,7 @@ from typing import Any, Literal
 from django.conf import settings
 from django.core.management.base import CommandError
 
-from .... import PKG_NAME
+from ....conf import PKG_NAME, PKG_SHORT_NAME
 from ...apps import CoreConfig
 from ..base import TreeoliveCommand
 from ..console import Style
@@ -124,9 +124,9 @@ class Command(TreeoliveCommand):
 
         Examples::
 
-            treeolive createfile asgi --set  # app/asgi.py is written, ASGI_APPLICATION = "app.asgi.application"
-            treeolive createfile asgi --remove --reset  # deleted, ASGI_APPLICATION = "treeolive.core.asgi.application"
-            treeolive createfile manage --set  # CommandError: --set only applies to asgi and wsgi
+            trv createfile asgi --set        # app/asgi.py is written, ASGI_APPLICATION = "app.asgi.application"
+            trv createfile asgi --remove --reset        # deleted, ASGI_APPLICATION = "treeolive.core.asgi.application"
+            trv createfile manage --set        # CommandError: --set only applies to asgi and wsgi
         """
         name: str = options["file"]
         if (options["set"] or options["reset"]) and name not in SERVERS:
@@ -148,6 +148,7 @@ class Command(TreeoliveCommand):
         else:
             text = (TEMPLATES / f"{file.name}-tpl").read_text(encoding="utf-8")
             text = text.replace("{{ pkg_name }}", PKG_NAME)
+            text = text.replace("{{ pkg_short_name }}", PKG_SHORT_NAME)
             match _write(file, text, overwrite=options["overwrite"]):
                 case "wrote":
                     self.log(f"Wrote {file}", Style.SUCCESS)

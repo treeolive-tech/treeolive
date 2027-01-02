@@ -8,7 +8,7 @@ from collections.abc import Collection
 from django.core.management import ManagementUtility, get_commands
 from django.core.management.base import BaseCommand
 
-from ... import PKG_VERBOSE_NAME
+from ...conf import PKG_VERBOSE_NAME
 from .exit_codes import ExitCode
 
 __all__: list[str] = ["TreeoliveManagementUtility"]

@@ -1,4 +1,4 @@
-"""For development, run `{{ pkg_name }}` instead."""
+"""For development, run `{{ pkg_short_name }}` instead."""
 
 from os import environ
 

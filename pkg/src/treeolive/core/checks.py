@@ -8,8 +8,7 @@ from django.apps import apps
 from django.conf import settings
 from django.core.checks import CheckMessage, Error, Warning, register
 
-from .. import PKG_NAME
-from ..conf import TreeoliveDir
+from ..conf import PKG_SHORT_NAME, TreeoliveDir
 from ..contrib.sass.apps import SassConfig
 from .apps import CoreConfig
 
@@ -120,7 +119,7 @@ def app_folders_are_installed(**kwargs: Any) -> list[CheckMessage]:
             messages.append(
                 Warning(
                     f"'{folder.name}' has no apps.py, so it is not installed and its URLs and models are ignored.",
-                    hint=f"Create it with `{PKG_NAME} startapp {folder.name}`, or add an apps.py.",
+                    hint=f"Create it with `{PKG_SHORT_NAME} startapp {folder.name}`, or add an apps.py.",
                     id=f"{CoreConfig.name}.W002",
                 )
             )

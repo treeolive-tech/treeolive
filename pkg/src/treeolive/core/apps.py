@@ -3,12 +3,12 @@ from pathlib import Path
 
 from django.apps import AppConfig
 
-from .. import PKG_NAME
+from ..conf import PKG_NAME
 
 
 class CoreConfig(AppConfig):
     base: Path = Path(__file__).resolve().parent
-    resources: Path = base / "resources"
+    resources: Path = base / "management" / "resources"
     static: Path = base / "static"
     name: str = f"{PKG_NAME}.{base.name}"
 

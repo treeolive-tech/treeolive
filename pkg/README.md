@@ -32,9 +32,9 @@
 > Treeolive Framework is an independent project and is not affiliated with or endorsed by the Django Software Foundation.
 
 ```console
-$ treeolive startproject mysite && cd mysite
-$ treeolive startapp blog
-$ treeolive runserver
+$ trv startproject mysite && cd mysite
+$ trv startapp blog
+$ trv runserver
 ```
 
 ## Why
@@ -47,11 +47,11 @@ You need Python 3.14+. Install the optional `bootstrap` extra for Bootstrap, Boo
 
 ```bash
 uv tool install "treeolive[bootstrap]"  # the command, Bootstrap and a bundled Sass compiler
-treeolive startproject mysite         # create a project
+trv startproject mysite               # create a project
 cd mysite
-treeolive startapp blog               # create app/blog
-treeolive migrate
-treeolive runserver                   # builds Sass, serves, live-reloads
+trv startapp blog                     # create app/blog
+trv migrate
+trv runserver                         # builds Sass, serves, live-reloads
 ```
 
 Prefer pip? `pip install "treeolive[bootstrap]"`. Using Postgres or Vercel? Add an extra:
@@ -61,7 +61,7 @@ uv add "treeolive[postgres]"       # psycopg 3 with the connection pool
 uv add "treeolive[vercel]"
 ```
 
-`trv` is a shorter alias for `treeolive`. Run `treeolive help` for the full list of commands.
+The command is `trv`; `treeolive` is its long form and works the same. Run `trv help` for the full list of commands.
 
 ## What you get
 
@@ -91,7 +91,7 @@ mysite/
 └── .pre-commit-config.yaml
 ```
 
-There is no `manage.py`, `asgi.py` or `wsgi.py` to maintain. In development, `treeolive` takes the place of `manage.py`. For deployment, `treeolive createfile` writes them when you need them (see [Deploying](#deploying)).
+There is no `manage.py`, `asgi.py` or `wsgi.py` to maintain. In development, `trv` takes the place of `manage.py`. For deployment, `trv createfile` writes them when you need them (see [Deploying](#deploying)).
 
 Generated and local files stay out of git:
 
@@ -114,37 +114,39 @@ app/
 
 Change the home app with `HOME_APP = "app.landing"`, and where it is mounted with `HOME_URL = "start"`.
 
+To send visitors of the home URL somewhere else, set `HOME_REDIRECT_URL` to a path, a full URL or a URL name, such as `"admin:index"`. The home app's other routes keep working.
+
 ## Commands
 
 Use `treeolive` anywhere. Commands that need a project (those that touch `app/settings.py`) are hidden, and refuse to run, outside one.
 
 | Command                                           | What it does                                                                      |
 | ------------------------------------------------- | --------------------------------------------------------------------------------- |
-| `treeolive startproject NAME`                     | Create a project with settings in `app/` and a first `home` app                   |
-| `treeolive startapp NAME`                         | Create `app/NAME` and set its `AppConfig.name` to `app.NAME`                      |
-| `treeolive runserver`                             | Build Sass if needed, then run Django's development server                        |
-| `treeolive collectstatic`                         | Build Sass, then collect. Sass sources are left out and no confirmation is asked  |
-| `treeolive sass --build`                          | Compile Bootstrap and your Sass by hand (`--if-changed` skips what is up to date) |
-| `treeolive createfile manage\|asgi\|wsgi\|deploy` | Write (or `--remove`) one of the files a deployment needs                         |
-| `treeolive version`                               | Print the installed Treeolive Framework version                                   |
-| `treeolive check --deploy`                        | Run Django's deployment checks plus Treeolive's production checks                 |
+| `trv startproject NAME`                           | Create a project with settings in `app/` and a first `home` app                   |
+| `trv startapp NAME`                               | Create `app/NAME` and set its `AppConfig.name` to `app.NAME`                      |
+| `trv runserver`                                   | Build Sass if needed, then run Django's development server                        |
+| `trv collectstatic`                               | Build Sass, then collect. Sass sources are left out and no confirmation is asked  |
+| `trv sass --build`                                | Compile Bootstrap and your Sass by hand (`--if-changed` skips what is up to date) |
+| `trv createfile manage\|asgi\|wsgi\|deploy`       | Write (or `--remove`) one of the files a deployment needs                         |
+| `trv version`                                     | Print the installed Treeolive Framework version                                   |
+| `trv check --deploy`                              | Run Django's deployment checks plus Treeolive's production checks                 |
 
 Everything else Django ships (`migrate`, `makemigrations`, `createsuperuser`, `shell`, `test`) works as usual through `treeolive`.
 
-### `treeolive createfile`
+### `trv createfile`
 
 ```bash
-treeolive createfile manage                 # manage.py in the project root
-treeolive createfile asgi --set             # app/asgi.py, and ASGI_APPLICATION now points at it
-treeolive createfile wsgi --remove --reset  # delete it, point back at Treeolive's built-in one
-treeolive createfile deploy --overwrite     # .github/workflows/deploy.yml
+trv createfile manage                       # manage.py in the project root
+trv createfile asgi --set                   # app/asgi.py, and ASGI_APPLICATION now points at it
+trv createfile wsgi --remove --reset        # delete it, point back at Treeolive's built-in one
+trv createfile deploy --overwrite           # .github/workflows/deploy.yml
 ```
 
 An existing file is never replaced unless you pass `--overwrite`. `--set` and `--reset` edit the matching line in `app/settings.py`.
 
 ## Settings
 
-`treeolive startproject` generates `app/settings.py` with sensible values. The Treeolive Framework-specific pieces are a few helper calls and some optional settings.
+`trv startproject` generates `app/settings.py` with sensible values. The Treeolive Framework-specific pieces are a few helper calls and some optional settings.
 
 ```python
 from treeolive.conf import Settings
@@ -164,6 +166,7 @@ STATICFILES_DIRS = Settings.staticfiles_dirs([], base_dir=BASE_DIR)
 | -------------------- | ---------------- | ------------------------------------------------------------ |
 | `HOME_APP`           | `"app.home"`     | The app mounted at the home URL, placed last in the URLs     |
 | `HOME_URL`           | `""`             | Where the home app is mounted                                |
+| `HOME_REDIRECT_URL`  | `None`           | Where the home URL redirects to (a path, URL or URL name)    |
 | `ADMIN_URL`          | `"admin"`        | Where the admin lives                                        |
 | `RELOAD_URL`         | `"__reload__"`   | Browser reload endpoint (debug only)                         |
 | `BOOTSTRAP_INCLUDES` | see Sass section | Which Bootstrap parts to compile, or `None` to switch off    |
@@ -209,20 +212,20 @@ app/blog/static/blog/css/site.css    ← generated, served as /static/blog/css/s
 - Bootstrap's JavaScript and the [Bootstrap Icons](https://pypi.org/project/bootstrap-icons/) font are served from `{% static 'vendor/bootstrap/js/bootstrap.bundle.min.js' %}` and `{% static 'vendor/bootstrap-icons/bootstrap-icons.min.css' %}`.
 - Your SCSS compiles beside the source, incrementally, and a background watcher rebuilds on every save, partials included.
 - Compile errors are printed, not thrown, so the dev server keeps running.
-- In production the template tags only emit static URLs, and `treeolive collectstatic` does the build.
+- In production the template tags only emit static URLs, and `trv collectstatic` does the build.
 
 The full guide, with every option, is in the [Sass guide on GitHub](https://github.com/treeolive-tech/treeolive/blob/main/pkg/src/treeolive/contrib/sass/README.md).
 
 ## Deploying
 
 ```bash
-treeolive createfile deploy
+trv createfile deploy
 ```
 
 That writes `.github/workflows/deploy.yml`. On every push to `main` it generates `manage.py`, `app/asgi.py` and `app/wsgi.py`, points `settings.py` at them, and force-pushes the result to a `deploy` branch. Point your host (Vercel, a VPS, anything that runs a Django project) at that branch.
 
-For a production server, set `DEBUG=false`, `SECRET_KEY`, `ALLOWED_HOSTS` and `DATABASE_URL`, install Treeolive with its `bootstrap` or `sass` extra (or provide Dart Sass separately), and run `treeolive collectstatic`.
-The generated deploy workflow runs `treeolive check --deploy --fail-level WARNING` before pushing the deploy branch.
+For a production server, set `DEBUG=false`, `SECRET_KEY`, `ALLOWED_HOSTS` and `DATABASE_URL`, install Treeolive with its `bootstrap` or `sass` extra (or provide Dart Sass separately), and run `trv collectstatic`.
+The generated deploy workflow runs `trv check --deploy --fail-level WARNING` before pushing the deploy branch.
 
 Want a server to run it on? [`msingi`](https://github.com/treeolive-tech/msingi) provisions an Ubuntu box (Nginx, Certbot, PostgreSQL, uv) from a single GitHub Actions run.
 
@@ -230,7 +233,7 @@ Want a server to run it on? [`msingi`](https://github.com/treeolive-tech/msingi)
 
 - Python **3.14+** and Django **6.1+**
 - The optional **`bootstrap` extra** (Bootstrap, Bootstrap Icons and bundled Dart Sass), the **`sass` extra** (Dart Sass alone), or an explicitly configured external Sass executable
-- Installed with Treeolive: `django-browser-reload`, `django-http-compression[brotli]`, `djangorestframework`, `pillow` and `python-dotenv`
+- Installed with Treeolive: `django-browser-reload`, `django-http-compression[brotli]`, `pillow` and `python-dotenv`
 
 ## Status
 

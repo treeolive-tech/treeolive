@@ -8,7 +8,7 @@ dependencies = ["{{ pkg_name }}[bootstrap]>={{ pkg_version }}"]
 [dependency-groups]
 dev = [
     "django-stubs>=6.1.4",
-    "djlint>=1.55.11",
+    "djlint>=1.56.0",
     "pre-commit>=4.7.0",
     "ramani>=0.1.2",
 ]

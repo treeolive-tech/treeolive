@@ -20,8 +20,8 @@ class Command(StartAppCommand, TreeoliveCommand):
 
         Examples::
 
-            treeolive startapp blog  # app/blog/ is created and apps.py has name = "app.blog"
-            treeolive startapp blog elsewhere  # CommandError: apps are always created in app/
+            trv startapp blog        # app/blog/ is created and apps.py has name = "app.blog"
+            trv startapp blog elsewhere        # CommandError: apps are always created in app/
         """
         prefix: str = settings.APP_DIR.name
         if options["directory"]:

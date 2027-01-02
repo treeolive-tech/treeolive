@@ -9,6 +9,8 @@ from typing import ClassVar, final
 
 from django.apps import AppConfig, apps
 
+from .package import PKG_SHORT_NAME
+
 __all__: list[str] = [
     "SettingsNotFound",
     "TreeoliveDir",
@@ -109,7 +111,7 @@ class TreeoliveDir:
     def __new__(cls):
         raise TypeError(f"{cls.__name__} cannot be instantiated.")
 
-    NAME: ClassVar[str] = ".trv"
+    NAME: ClassVar[str] = f".{PKG_SHORT_NAME}"
 
     @classmethod
     def path(cls, base_dir: Path | None = None) -> Path:

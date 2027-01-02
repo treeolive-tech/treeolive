@@ -1,5 +1,5 @@
 # ramani: pkg/src/treeolive/core/management/commands/startproject.py
-"""``treeolive startproject``: create a Treeolive project layout."""
+"""``trv startproject``: create a Treeolive project layout."""
 
 from importlib.metadata import version
 from pathlib import Path
@@ -9,7 +9,7 @@ from django.core.management import call_command
 from django.core.management.commands.startproject import Command as StartProjectCommand
 from django.test import override_settings
 
-from .... import PKG_NAME, PKG_VERBOSE_NAME
+from ....conf import PKG_NAME, PKG_SHORT_NAME, PKG_VERBOSE_NAME
 from ...apps import CoreConfig
 from ..base import NonSystemCheckedCommand, Verbosity
 from ..console import Style
@@ -38,6 +38,7 @@ class Command(StartProjectCommand, NonSystemCheckedCommand):
         options["extensions"] = [*options["extensions"], "md", "toml", "yaml"]
         options["pkg_version"] = version(PKG_NAME)
         options["pkg_name"] = PKG_NAME
+        options["pkg_short_name"] = PKG_SHORT_NAME
         options["pkg_verbose_name"] = PKG_VERBOSE_NAME
         super().handle(**options)
         with override_settings(APP_DIR=target / "app"):

@@ -1,5 +1,5 @@
 # ramani: pkg/src/treeolive/contrib/sass/management/commands/collectstatic.py
-"""``treeolive collectstatic``: Django's `collectstatic`, without Sass sources, plus a Sass build.
+"""``trv collectstatic``: Django's `collectstatic`, without Sass sources, plus a Sass build.
 
 The raw `.scss`/`.sass` files are not copied to `STATIC_ROOT`. Compiled CSS lives in
 static folders (Bootstrap in the project's `.trv/static/`, your files next to their
@@ -8,9 +8,9 @@ sources), which Django's finders collect like any other static file, so Sass is 
 
 Examples::
 
-    treeolive collectstatic  # never asks for confirmation
-    treeolive collectstatic --interactive  # ask before overwriting, like Django
-    treeolive collectstatic --no-sass  # skip the Sass build
+    trv collectstatic        # never asks for confirmation
+    trv collectstatic --interactive        # ask before overwriting, like Django
+    trv collectstatic --no-sass        # skip the Sass build
 
 Sass can come from the optional `sass` extra or `SASS_EXECUTABLE`. Set
 `SASS_EXECUTABLE` to an executable path, or to `"auto"` to search `PATH`.

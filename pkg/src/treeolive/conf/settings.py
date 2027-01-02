@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import ClassVar
 from urllib.parse import parse_qsl, urlparse
 
-from .. import PKG_NAME
+from .package import PKG_NAME
 from .project import TreeoliveDir
 
 __all__: list[str] = ["Settings"]

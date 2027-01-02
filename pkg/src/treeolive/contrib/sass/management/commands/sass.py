@@ -7,8 +7,7 @@ from typing import Any
 from django.conf import settings
 from django.core.management.base import CommandError
 
-from ..... import PKG_NAME
-from .....conf import TreeoliveDir
+from .....conf import PKG_NAME, TreeoliveDir
 from .....core.management.base import TreeoliveCommand, Verbosity
 from .....core.management.console import Style
 from .....core.utils.string import fingerprint

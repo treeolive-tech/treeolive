@@ -4,7 +4,7 @@
 import ast
 from pathlib import Path
 
-from ... import PKG_DIR
+from ...conf import PKG_DIR
 
 __all__: list[str] = ["CommandRegistry", "command_registry"]
 

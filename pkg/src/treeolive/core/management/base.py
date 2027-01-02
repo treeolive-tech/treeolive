@@ -7,7 +7,7 @@ from typing import Any, TextIO
 
 from django.core.management.base import BaseCommand
 
-from ... import PKG_NAME
+from ...conf import PKG_NAME
 
 __all__: list[str] = [
     "NonSystemCheckedCommand",

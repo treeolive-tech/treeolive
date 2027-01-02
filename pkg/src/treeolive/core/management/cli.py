@@ -3,7 +3,7 @@
 
 from sys import argv
 
-from ... import PKG_NAME, PKG_VERBOSE_NAME
+from ...conf import PKG_NAME, PKG_SHORT_NAME, PKG_VERBOSE_NAME
 from .console import Style, cprint
 from .exit_codes import ExitCode
 from .registry import command_registry
@@ -31,7 +31,9 @@ def _run_builtin(*, standalone_only: bool = False) -> None:
         setup()
 
     hidden = command_registry.project_commands if standalone_only else ()
-    TreeoliveManagementUtility([PKG_NAME, *argv[1:]], hidden_commands=hidden).execute()
+    TreeoliveManagementUtility(
+        [PKG_SHORT_NAME, *argv[1:]], hidden_commands=hidden
+    ).execute()
 
 
 def _run_project_or_help(command: str) -> None:
@@ -49,7 +51,7 @@ def _run_project_or_help(command: str) -> None:
                     ("Unknown command: ", Style.ERROR),
                     (f"'{command}'", Style.HIGHLIGHT),
                     ("\nType ", Style.PLAIN),
-                    (f"'{PKG_NAME} help'", Style.HIGHLIGHT),
+                    (f"'{PKG_SHORT_NAME} help'", Style.HIGHLIGHT),
                     (" for usage.", Style.PLAIN),
                 ]
             )
@@ -85,7 +87,7 @@ def _run_project_or_help(command: str) -> None:
         environ.setdefault("DJANGO_SETTINGS_MODULE", module)
         load_project_env(base_dir, environ)
 
-        execute_from_command_line([PKG_NAME, *argv[1:]])
+        execute_from_command_line([PKG_SHORT_NAME, *argv[1:]])
 
 
 def _print_version(package: str) -> ExitCode:

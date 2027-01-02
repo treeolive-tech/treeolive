@@ -4,15 +4,13 @@ from importlib.util import find_spec
 
 from django.apps import apps
 from django.conf import settings
+from django.http import HttpRequest, HttpResponseRedirect
+from django.shortcuts import redirect
 from django.urls import include, path
 from django.urls.resolvers import URLPattern, URLResolver
 
 from ..conf import Settings, project_app_configs
 from .utils.string import normalize_url_path
-
-_used_home_url: bool = False
-
-# ----------------------------------------------------------
 
 
 def _url_prefix(setting_name: str, default: str = "") -> str:
@@ -27,32 +25,20 @@ def _url_prefix(setting_name: str, default: str = "") -> str:
     return "" if url == "/" else url
 
 
-def home_url() -> str:
-    """Return the `HOME_URL` prefix with a trailing slash, or `""` if unset.
+def _redirect_home(request: HttpRequest) -> HttpResponseRedirect:
+    """Redirect the home URL to `HOME_REDIRECT_URL`, a path, full URL or URL name.
 
     Examples::
 
-        home_url()  # "start/"
+        _redirect_home(request)  # HOME_REDIRECT_URL = "admin:index" -> 302 to "/admin/"
     """
-    global _used_home_url
-    _used_home_url = True
-    return _url_prefix("HOME_URL")
-
-
-def home_url_was_used() -> bool:
-    """Return whether `home_url()` has been called.
-
-    Examples::
-
-        home_url_was_used()  # False
-    """
-    return _used_home_url
+    return redirect(settings.HOME_REDIRECT_URL)
 
 
 def _app_urls() -> list[URLPattern | URLResolver]:
     """Include `<app>.urls` for every installed `app.*` config that defines `urlpatterns`.
 
-    The app named by `settings.HOME_APP` is mounted at `home_url()` and placed last.
+    The app named by `settings.HOME_APP` is mounted at `HOME_URL` and placed last.
 
     Examples::
 
@@ -67,7 +53,7 @@ def _app_urls() -> list[URLPattern | URLResolver]:
         if not (find_spec(module) and hasattr(import_module(module), "urlpatterns")):
             continue
         if config.name == home_app:
-            home.append(path(home_url(), include(module)))
+            home.append(path(_url_prefix("HOME_URL"), include(module)))
         else:
             patterns.append(path(f"{config.label}/", include(module)))
     return [*patterns, *home]  # home may be a catch-all (""), so it goes last
@@ -102,4 +88,7 @@ if apps.is_installed("django.contrib.admin"):
 
 # ----------------------------------------------------------
 
+if getattr(settings, "HOME_REDIRECT_URL", None):
+    # Before the app URLs, so it wins over the home app's own "" route
+    urlpatterns.append(path(_url_prefix("HOME_URL"), _redirect_home, name="home"))
 urlpatterns.extend(_app_urls())
